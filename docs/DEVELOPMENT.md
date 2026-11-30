@@ -1,0 +1,259 @@
+# Amaterasu Learning Runner — Development Guide
+
+## Overview
+
+Amaterasu Learning Runner is a mobile-first, endless-runner-style Japanese kana learning game. The player listens to a kana sound, compares it with the displayed character, and reserves a jump when the two match.
+
+The project is currently a static single-page application. There is no bundler or package manager: the game markup, styles, state, audio control, rendering, and gameplay logic live in `index.html`.
+
+- Production: <https://yoootooo.github.io/Amaterasu-Learning-Runner/>
+- Deployment: GitHub Pages from `main`
+- Main entry point: `index.html`
+- Rendering: Canvas 2D plus HTML controls and overlays
+- Supported UI languages: English, Japanese, Spanish, Chinese, Korean
+
+## Local development
+
+Serve the repository through a local HTTP server rather than opening `index.html` directly. Browser audio behavior and asset loading are more reliable over HTTP.
+
+Example:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000/`.
+
+Basic validation after JavaScript changes:
+
+```sh
+node --check <(sed -n '/<script>/,/<\/script>/p' index.html | sed '1d;$d')
+git diff --check
+```
+
+## Repository structure
+
+```text
+index.html                     Main game
+docs/DEVELOPMENT.md            Developer documentation
+AGENTS.md                      Context and rules for AI coding agents
+asset/
+  audio/
+    BGM/                       Title and stage music
+      stage5/                  Horror ambience and doll cues
+    SE/                        UI, jump, landing, damage, timer, correct sounds
+    kana/                      Downloaded kana audio retained for reference
+  background/                  Original PNGs and runtime-optimized WebPs
+  charactor/                   Character sprite strips (legacy spelling retained)
+    amaterasu/
+    zora/
+  correct/                     Power-up and milestone sounds
+  fonts/                       Japanese typeface
+  object/
+    optimized/                 Runtime obstacle WebPs
+```
+
+Do not rename the existing `charactor` directory even though the spelling is nonstandard; all runtime references and asset conventions currently use it.
+
+## Current game flow
+
+1. The title screen displays language and handedness options.
+2. The first run in a browser session opens the guided tutorial.
+3. A `3 → 2 → 1 → GO!` countdown freezes the runner and background.
+4. During the countdown, Lux remains on frame 1 (standing).
+5. After `GO!`, normal walking animation begins.
+6. Each question plays the target kana twice and shows either the same or a different kana.
+7. The player presses JUMP when sound and text match, or waits when they differ.
+8. The result screen lists both correct and incorrect cards. Tapping a result card speaks it once.
+
+The question match sequence uses a balanced shuffled deck. The kana sound deck contains all 46 basic hiragana and does not repeat a sound until the deck has been exhausted. Displayed mismatch characters favor the least-used characters to reduce visual bias.
+
+## Kana and speech
+
+The active mode currently uses these 46 basic hiragana:
+
+```text
+あいうえお かきくけこ さしすせそ たちつてと
+なにぬねの はひふへほ まみむめも やゆよ
+らりるれろ わをん
+```
+
+Speech uses the browser Web Speech API with a local Japanese voice when available.
+
+- Game questions and replay button: speak twice with a pause.
+- Result cards: speak once.
+- Rate: `0.52`
+- Volume: maximum Web Speech volume (`1`).
+- `は`, `へ`, and `を` are passed to speech synthesis as `ハ`, `ヘ`, and `ヲ` to prevent particle readings such as “wa”.
+- While speaking, BGM continues at an absolute volume of 1% and returns to its configured level afterward.
+
+Downloaded kana files under `asset/audio/kana/` are retained but are not the active pronunciation source.
+
+## Characters and animation
+
+### Amaterasu
+
+Files:
+
+- `asset/charactor/amaterasu/lux.png`
+- `asset/charactor/amaterasu/nomal.png`
+- `asset/charactor/amaterasu/super.png`
+
+Each file is a 14-frame horizontal strip, 3584 × 256 px. Each frame is 256 × 256 px.
+
+| Frame | Use |
+|---:|---|
+| 1 | Standing |
+| 2–5 | Walking |
+| 6 | Jump |
+| 7 | Landing |
+| 8 | Obstacle hit |
+| 9 | Falling into a hole |
+| 10 | Power-up |
+| 11 | Power-up end |
+| 12 | Floating |
+| 13 | Floating dash / stage movement |
+| 14 | Defeated |
+
+Form selection is combo-based:
+
+- Combo 0–2: Lux
+- Combo 3–19: normal Amaterasu
+- Combo 20+: super Amaterasu
+
+Stage transitions use frames 12 and 13 from the current form, not always Lux.
+
+The source strips may contain a solid pale background. On image load, the game removes pale pixels connected to the outside edge using an offscreen canvas. Assets that already contain alpha bypass this pass.
+
+### Zora (planned Katakana mode)
+
+Zora assets have been added under `asset/charactor/zora/` but are not wired into gameplay yet.
+
+Available strips:
+
+| Asset group | Frames |
+|---|---:|
+| Sweatsuit walk | 8 |
+| Sweatsuit jump | 8 |
+| Sweatsuit damage | 5 |
+| Sweatsuit motor | 2 |
+| Sweatsuit → uniform | 8 |
+| Uniform walk | 8 |
+| Uniform jump | 8 |
+| Uniform damage | 5 |
+| Uniform motor | 2 |
+| Uniform → scooter | 8 |
+| Scooter damage | 7 |
+| Scooter dash/jump | 12 |
+
+The intended next feature is a title-screen Hiragana/Katakana selector:
+
+- Hiragana mode uses Amaterasu and the existing hiragana deck.
+- Katakana mode uses Zora and the equivalent 46-character katakana deck.
+- Zora progresses from sweatsuit to uniform to scooter according to combo/power state.
+- Results, tutorial wording, replay, balancing, and speech must follow the selected script mode.
+
+## Stage structure
+
+| Stage | Start distance | Theme | Background |
+|---:|---:|---|---|
+| 1 | 0 | Shrine | `1.webp` |
+| 2 | 700 | Cherry road | `2.webp` |
+| 3 | 1600 | Hokusai wave / bridge | `3.webp` |
+| 4 | 2800 | Mt. Fuji | `4-01.webp`, `4-02.webp` |
+| 5 | 4300 | Rural horror | `5-00.webp`–`5-14.webp` |
+| 6 | 6200 | Kyoto | `6.webp` |
+| 7 | 8500 | Yomi | `7.webp` |
+| 8 | 11300 | Sage village / endless | `8.webp` |
+
+Stage 3 draws a CSS/canvas-style bridge surface. Stage 8 draws a thin cloud path so the lower background remains visible.
+
+### Stage transitions
+
+Stage transitions deliberately stop the question system before changing scenes:
+
+1. When the stage boundary is near, no new question may start (`STAGE_QUESTION_GUARD_DISTANCE`).
+2. At transition preparation, the question timer, speech, answer input, and obstacle are cancelled.
+3. If the character is airborne, only the jump physics continues.
+4. The landing sound and landing frame complete.
+5. Frame 12 floats, then frame 13 dashes off-screen.
+6. During this animation the next background, obstacle set, and BGM are loaded.
+7. Current BGM continues through the movement animation.
+8. The new BGM and next question start after the transition completes.
+
+## Obstacles
+
+Runtime obstacle images are WebP files under `asset/object/optimized/`. Only the current stage obstacle set is loaded initially; the next stage is loaded during the transition.
+
+Depth objects contain two horizontal frames. The back half is drawn before the player and the front half after the player so Amaterasu appears to pass through structures such as torii gates and signs.
+
+Placeholder vector rocks and gates are only fallback rendering for an image decode/load failure; normal stage lists use assigned assets.
+
+## Audio
+
+### BGM
+
+All BGM is under `asset/audio/BGM/`.
+
+- Title and stages 1–6: 30-second loop-friendly files.
+- Stage 7: 40 seconds.
+- Stage 8: approximately 60 seconds and unchanged.
+- Loop files use a 2-second end-to-start crossfade.
+- Encoding: 48 kbps MP3.
+- Normal stage volume: 5%.
+- Stage 5 wind chime base: 40%.
+- Title volume: 12.5%.
+- The speaker button toggles BGM only; it does not mute speech or sound effects.
+
+Stage 5 uses `stage5/fuurin.mp3` as the base and adds:
+
+- `bird.mp3`: occasional random bird cry.
+- `ningyo_apprear.mp3`: doll first appears.
+- `ningyo_comming.mp3`: doll approaches.
+- `ningyo_up.mp3`: doll close-up.
+
+### Sound effects
+
+Important files under `asset/audio/SE/`:
+
+- `click.mp3`: any enabled HTML button.
+- `jump.mp3`: actual jump start.
+- `landing.mp3`: actual landing.
+- `correct_answer.mp3`: normal correct answer.
+- `kurai.mp3`: damage.
+- `timer.mp3`: start/question countdown.
+
+The button click sound is independent from the BGM toggle.
+
+## Performance strategy
+
+The repository retains original assets, but the browser should load optimized runtime assets only.
+
+- Backgrounds use 1200 px-wide, quality-55 WebP files.
+- Runtime backgrounds total roughly 3.0 MB rather than loading roughly 62 MB of PNGs.
+- BGM loads lazily: title or current stage only.
+- Next stage music/background/obstacles load during the transition.
+- Correct sounds load only when first needed.
+- Obstacles load per stage rather than all at startup.
+
+When adding assets, avoid `preload='auto'` for entire collections. Create or assign the media source only when the current or next state needs it.
+
+## Input and pause behavior
+
+- Jump: round on-screen button, Space, or Arrow Up.
+- Left-handed mode swaps the question and jump sides.
+- Pause menu supports resume, tutorial, handedness switch, title, and give up.
+- Tutorial and start countdown freeze movement.
+- The pause button is disabled during start and stage-transition animations.
+
+## Publishing
+
+Changes pushed to `main` trigger the GitHub Pages deployment workflow. The deployment can be checked with:
+
+```sh
+gh run list --limit 1
+gh run watch RUN_ID --exit-status
+```
+
+Only stage files relevant to a change. Preserve unrelated local and untracked files.
+

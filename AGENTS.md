@@ -1,0 +1,127 @@
+# AI Agent Context — Amaterasu Learning Runner
+
+Read this file before modifying the project. For human-facing technical details, also read `docs/DEVELOPMENT.md`.
+
+## Project facts
+
+- This is a static mobile-first browser game deployed from `main` to GitHub Pages.
+- Production URL: <https://yoootooo.github.io/Amaterasu-Learning-Runner/>
+- The active application is `index.html`. It contains HTML, CSS, and all JavaScript.
+- There is no package manager, build command, framework, or generated source tree.
+- Canvas renders the world and sprites; HTML renders controls, menus, tutorial, and results.
+- Keep the existing directory spelling `asset/charactor/`.
+
+## Required working practices
+
+- Preserve unrelated changes and untracked files. Never stage the entire repository indiscriminately.
+- In particular, do not delete or casually commit `amaterasu-learning-runner-core-v01.html` or `asset/charactor/amaterasu/lux-original.png` unless the user explicitly requests it.
+- Newly added user assets may be untracked. Inspect them before deciding whether they belong to the current change.
+- Use optimized runtime assets where available; keep original PNGs as source material.
+- Do not reintroduce eager loading of all BGM, backgrounds, correct sounds, characters, or obstacle images.
+- The upper-right speaker control mutes BGM only. Speech and sound effects must continue.
+- After JavaScript changes run:
+
+```sh
+node --check <(sed -n '/<script>/,/<\/script>/p' index.html | sed '1d;$d')
+git diff --check
+```
+
+- Commit only files in scope. Push to `main` when the user asks for implementation; verify the GitHub Pages run when possible.
+
+## Current confirmed behavior
+
+- UI languages: EN, JA, ES, ZH, KO. English is the default.
+- Current learning script: 46 basic hiragana.
+- Sounds are drawn from a shuffled 46-character deck with no repeats until the deck is exhausted.
+- Displayed mismatch characters prioritize the least-used characters.
+- Question speech is browser Web Speech, repeated twice at rate 0.52.
+- Result cards speak once.
+- Speech aliases: `は→ハ`, `へ→ヘ`, `を→ヲ` to avoid particle pronunciation.
+- BGM stays at absolute 1% during speech rather than stopping.
+- Tutorial and `3, 2, 1, GO!` freeze the world.
+- Lux uses standing frame 1 during the start countdown and walks only after it ends.
+- Stage-transition order is strict: stop question/speech/input → finish airborne physics → landing sound/frame → float frame 12 → dash frame 13 → new stage → next question.
+- Current-stage BGM continues during the transition and switches only when the new stage begins.
+- No question may start within `STAGE_QUESTION_GUARD_DISTANCE` of the next stage.
+- Stage-transition frames come from the current Amaterasu form (`lux`, `normal`, or `super`).
+
+## Audio paths and policy
+
+- BGM root: `asset/audio/BGM/` (not `asset/BGM/`).
+- SE root: `asset/audio/SE/`.
+- BGM is lazy-loaded by current/next stage.
+- Title/stages 1–6 are 30-second, 48 kbps loop files; stage 7 is 40 seconds; stage 8 remains approximately 60 seconds.
+- Normal BGM volume is 5%; stage 5 wind chime is 40%; title is 12.5%.
+- Button clicks use `click.mp3`; jump and landing use their corresponding SE files.
+
+## Character conventions
+
+Amaterasu strips are 14 × 256 px frames in a 3584 × 256 px image:
+
+```text
+1 stand
+2–5 walk
+6 jump
+7 land
+8 hit
+9 fall
+10 power-up
+11 power-end
+12 float
+13 float-dash
+14 defeated
+```
+
+Amaterasu forms:
+
+- combo 0–2: `lux.png`
+- combo 3–19: `nomal.png`
+- combo 20+: `super.png`
+
+## Next planned feature: Katakana mode with Zora
+
+The user approved this direction, but it has not been implemented yet.
+
+### Product behavior
+
+- Add a Hiragana/Katakana mode selector on the title screen.
+- Hiragana mode keeps Amaterasu and the current 46 hiragana.
+- Katakana mode uses Zora and the corresponding 46 basic katakana.
+- The selected mode must affect questions, replay speech, tutorial wording where needed, results, retry, and character rendering.
+- Keep UI language selection separate from learning-script selection.
+- Preserve the balanced-deck behavior in both modes.
+- Zora should progress by power/combo: sweatsuit → uniform → scooter.
+
+### Available Zora files
+
+All are 256 px-high horizontal strips under `asset/charactor/zora/`:
+
+```text
+sweatsuit_walk.png          8 frames
+sweatsuit_jump.png          8 frames
+sweatsuit_damage.png        5 frames
+sweatsuit_motor.png         2 frames
+sweatsuit_to_uniform.png    8 frames
+uniform_walk.png            8 frames
+uniform_jump.png            8 frames
+uniform_damage.png          5 frames
+uniform_motor.png           2 frames
+uniform_to_scooter.png      8 frames
+scooter_damage.png          7 frames
+scooter_dash_jump.png      12 frames
+```
+
+Zora does not follow the Amaterasu 14-frame single-strip contract. Implement a separate animation descriptor/renderer instead of forcing these files into `CHARACTER_FRAMES`.
+
+### Sensible implementation order
+
+1. Add and persist a `scriptMode` (`hiragana` or `katakana`).
+2. Replace the fixed `kanaSet` reference with the active set.
+3. Add title mode controls and localized labels.
+4. Add lazy Zora image loading and a dedicated animation map.
+5. Route draw, jump, land, hit, power transition, stage transition, tutorial, and result states by character family.
+6. Verify mode retry/title behavior and balanced decks.
+7. Optimize Zora runtime images only after frame mapping is visually confirmed.
+
+Do not guess individual Zora frame semantics beyond the file-level names if a visual decision affects gameplay. Inspect the strips and, when necessary, ask the user which frames should represent standing, landing, defeated, and stage movement.
+
