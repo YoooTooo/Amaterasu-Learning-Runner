@@ -175,7 +175,7 @@
         "animate/roopu_00.png",
         "animate/roopu_01.png"
       ],
-      "bytes": 13190
+      "bytes": 15818
     },
     {
       "name": "ryuu",
@@ -285,7 +285,7 @@
         "depth/kanban_00.png",
         "depth/kanban_01.png"
       ],
-      "bytes": 23534
+      "bytes": 15012
     },
     {
       "name": "take",
@@ -312,5 +312,5 @@
       "bytes": 28546
     }
   ],
-  "totalBytes": 1277560
+  "totalBytes": 1271666
 }
