@@ -337,6 +337,12 @@
     uniform_walk:{frames:8},uniform_jump:{frames:8},uniform_damage:{frames:5},uniform_motor:{frames:2},uniform_to_scooter:{frames:8},
     scooter_damage:{frames:7},scooter_dash_jump:{frames:12}
   };
+  const ZORA_MOTION={
+    walk:[0,1,2,3,4,5,6,7],
+    scooterRide:[0,1,2,3,4,3,2,1],
+    jump:{launch:1,rise:2,high:3,apex:4,fall:5,land:6,stand:7},
+    scooterJump:{launch:4,rise:5,high:6,apex:7,fall:8,land:9,stand:10}
+  };
   const zoraSprites={};
   function getZoraSprite(key){
     if(zoraSprites[key])return zoraSprites[key];const asset=ZORA_ASSETS[key];if(!asset)return null;
@@ -779,13 +785,26 @@
       key=form==='scooter'?'scooter_damage':`${form}_damage`;frames=ZORA_ASSETS[key].frames;
       frame=anim.type==='defeated'||anim.type==='fall'?frames-1:Math.min(frames-1,Math.floor(((now-anim.start)/(anim.end-anim.start))*frames));
     }else if(anim?.type==='land'){
-      key=form==='scooter'?'scooter_dash_jump':`${form}_jump`;frames=ZORA_ASSETS[key].frames;frame=frames-1;
+      const motion=form==='scooter'?ZORA_MOTION.scooterJump:ZORA_MOTION.jump;
+      key=form==='scooter'?'scooter_dash_jump':`${form}_jump`;frames=ZORA_ASSETS[key].frames;
+      frame=(now-anim.start)/(anim.end-anim.start)<.58?motion.land:motion.stand;
     }else if(state.playerY<-3){
-      key=form==='scooter'?'scooter_dash_jump':`${form}_jump`;frames=ZORA_ASSETS[key].frames;frame=Math.floor(state.phaseT*9)%frames;
+      const motion=form==='scooter'?ZORA_MOTION.scooterJump:ZORA_MOTION.jump;
+      key=form==='scooter'?'scooter_dash_jump':`${form}_jump`;frames=ZORA_ASSETS[key].frames;
+      if(state.playerV<0&&state.playerY>-34)frame=motion.launch;
+      else if(state.playerV<-300)frame=motion.rise;
+      else if(state.playerV<-80)frame=motion.high;
+      else if(state.playerV<180)frame=motion.apex;
+      else if(state.playerV<460)frame=motion.fall;
+      else frame=motion.land;
     }else if(form==='scooter'){
-      key='scooter_dash_jump';frames=6;frame=(state.tutorialActive||state.starting)?0:Math.floor(state.scroll/20)%frames;
+      key='scooter_dash_jump';frames=ZORA_ASSETS[key].frames;
+      const sequence=ZORA_MOTION.scooterRide;
+      frame=(state.tutorialActive||state.starting)?sequence[0]:sequence[Math.floor(state.scroll/22)%sequence.length];
     }else{
-      key=`${form}_walk`;frames=ZORA_ASSETS[key].frames;frame=(state.tutorialActive||state.starting)?0:Math.floor(state.scroll/18)%frames;
+      key=`${form}_walk`;frames=ZORA_ASSETS[key].frames;
+      const sequence=ZORA_MOTION.walk;
+      frame=(state.tutorialActive||state.starting)?sequence[0]:sequence[Math.floor(state.scroll/20)%sequence.length];
     }
     const sprite=getZoraSprite(key),size=Math.max(52,Math.min(126,W*.32,H*.48)),drawY=Math.max(2,ground-size+8+state.playerY+transitionY);
     if(sprite instanceof HTMLCanvasElement){ctx.drawImage(sprite,frame*256,0,256,256,px-size*.5,drawY,size,size)}else drawFallbackCharacter(px,py,p);

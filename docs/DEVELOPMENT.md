@@ -129,6 +129,8 @@ The source strips may contain a solid pale background. On image load, the game r
 
 Zora assets under `asset/charactor/zora/` drive Katakana mode. They load lazily as each animation is needed. The cyan source background is removed on load by the connected-background canvas pass.
 
+Zora uses a dedicated motion map rather than Amaterasu's fixed 14-frame indexing. Ground, ascent, apex, descent, and landing frames are selected explicitly; in particular, scooter takeoff frames must not be included in its ground loop.
+
 Available strips:
 
 | Asset group | Frames |
