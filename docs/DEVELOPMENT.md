@@ -125,9 +125,9 @@ Stage transitions use frames 12 and 13 from the current form, not always Lux.
 
 The source strips may contain a solid pale background. On image load, the game removes pale pixels connected to the outside edge using an offscreen canvas. Assets that already contain alpha bypass this pass.
 
-### Zora (planned Katakana mode)
+### Zora and Katakana mode
 
-Zora assets have been added under `asset/charactor/zora/` but are not wired into gameplay yet.
+Zora assets under `asset/charactor/zora/` drive Katakana mode. They load lazily as each animation is needed. The cyan source background is removed on load by the connected-background canvas pass.
 
 Available strips:
 
@@ -146,12 +146,21 @@ Available strips:
 | Scooter damage | 7 |
 | Scooter dash/jump | 12 |
 
-The intended next feature is a title-screen Hiragana/Katakana selector:
+The title screen provides Hiragana/Katakana and Basic/Extended selectors:
 
 - Hiragana mode uses Amaterasu and the existing hiragana deck.
 - Katakana mode uses Zora and the equivalent 46-character katakana deck.
 - Zora progresses from sweatsuit to uniform to scooter according to combo/power state.
 - Results, tutorial wording, replay, balancing, and speech must follow the selected script mode.
+
+Basic contains the 46 standard kana. Extended contains 58 voiced, semi-voiced, and contracted sounds. The title runner uses uniform Zora.
+
+## Sharing and brand links
+
+- Title and result screens include a share action using the Web Share API.
+- Browsers without Web Share copy the share text and URL to the clipboard.
+- Website links point to <https://kamixnihongo.com/>.
+- A compact `KAMIXNIHONGO.COM` wordmark is used until the supplied logo is added as a repository asset.
 
 ## Stage structure
 

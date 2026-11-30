@@ -78,15 +78,15 @@ Amaterasu forms:
 - combo 3–19: `nomal.png`
 - combo 20+: `super.png`
 
-## Next planned feature: Katakana mode with Zora
+## Hiragana/Katakana and Zora modes
 
-The user approved this direction, but it has not been implemented yet.
+The title screen has two independent selections: learning script and learning set.
 
 ### Product behavior
 
-- Add a Hiragana/Katakana mode selector on the title screen.
 - Hiragana mode keeps Amaterasu and the current 46 hiragana.
 - Katakana mode uses Zora and the corresponding 46 basic katakana.
+- Basic contains 46 standard kana; Extended contains 58 voiced, semi-voiced, and contracted sounds.
 - The selected mode must affect questions, replay speech, tutorial wording where needed, results, retry, and character rendering.
 - Keep UI language selection separate from learning-script selection.
 - Preserve the balanced-deck behavior in both modes.
@@ -113,15 +113,13 @@ scooter_dash_jump.png      12 frames
 
 Zora does not follow the Amaterasu 14-frame single-strip contract. Implement a separate animation descriptor/renderer instead of forcing these files into `CHARACTER_FRAMES`.
 
-### Sensible implementation order
+Zora images load lazily through a dedicated animation map. Do not force them into the Amaterasu 14-frame contract. The title runner always displays uniform Zora.
 
-1. Add and persist a `scriptMode` (`hiragana` or `katakana`).
-2. Replace the fixed `kanaSet` reference with the active set.
-3. Add title mode controls and localized labels.
-4. Add lazy Zora image loading and a dedicated animation map.
-5. Route draw, jump, land, hit, power transition, stage transition, tutorial, and result states by character family.
-6. Verify mode retry/title behavior and balanced decks.
-7. Optimize Zora runtime images only after frame mapping is visually confirmed.
+## Brand and sharing
+
+- Website URL: <https://kamixnihongo.com/>.
+- Share controls use the Web Share API with clipboard fallback.
+- The user wants the supplied logo displayed, but the original image still needs to be placed in the repository (suggested path: `asset/brand/kamixnihongo.png`). Do not synthesize or redraw the brand logo.
 
 Do not guess individual Zora frame semantics beyond the file-level names if a visual decision affects gameplay. Inspect the strips and, when necessary, ask the user which frames should represent standing, landing, defeated, and stage movement.
 

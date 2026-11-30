@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
   <meta name="theme-color" content="#17131e">
-  <title>AMATERASU LEARNING RUNNER</title>
+  <title>HIRAGANA LEARNING RUNNER</title>
   <style>
     @font-face{font-family:"BR Wakaisho";src:url('asset/fonts/BRWakaisho-Medium-kana.ttf') format('truetype');font-weight:500;font-style:normal;font-display:swap}
     :root{--paper:#fffaf0;--ink:#29222f;--red:#df4e46;--gold:#f3b63f;--green:#2f9b72;--glass:rgba(29,23,39,.76)}
@@ -65,6 +65,7 @@
     .question-layout{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}.kana-panel{position:relative;display:grid;place-items:center;min-height:108px;border:4px solid #fff4cd;background:#171526;box-shadow:5px 5px 0 #090711}.question-timer{position:absolute;top:7px;left:8px;right:8px;height:11px;overflow:hidden;border:2px solid #fff4cd;background:#403751}.question-timer-fill{width:0;height:100%;background:linear-gradient(90deg,#54d18b,#ffc94a)}.kana-panel .replay{position:absolute;right:7px;bottom:7px}.question-layout .jump{justify-self:center;width:108px;height:108px;min-height:0;margin:0;border-radius:50%;font-size:13px;line-height:1.25}
     .tutorial{position:absolute;inset:0;z-index:90;display:none;padding:18px;background:rgba(10,8,18,.76);pointer-events:none}.tutorial.active{display:block}.tutorial-panel{position:absolute;z-index:96;top:18%;left:50%;width:calc(100% - 36px);max-width:390px;transform:translateX(-50%);padding:16px;border:4px solid #fff4cd;background:#171526;box-shadow:8px 8px 0 #080711;color:#fff;text-align:center;pointer-events:auto}.tutorial-panel.point-up{top:auto;bottom:145px}.tutorial-panel::after{content:"";position:absolute;left:50%;bottom:-18px;width:24px;height:24px;transform:translateX(-50%) rotate(45deg);border-right:4px solid #fff4cd;border-bottom:4px solid #fff4cd;background:#171526}.tutorial-panel.point-up::after{top:-18px;bottom:auto;border:0;border-left:4px solid #fff4cd;border-top:4px solid #fff4cd}.tutorial-panel h2{margin:7px 0 9px;color:#ffc94a;font-size:20px}.tutorial-panel p{min-height:48px;margin:0 0 12px;font-size:14px;line-height:1.55}.tutorial-languages{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.tutorial-language{height:30px;padding:0 2px;border:2px solid #5c4b71;background:#27203a;color:#c7bdd4;font-size:11px;cursor:pointer}.tutorial-language.active{border-color:#fff4cd;background:#ffc94a;color:#241a35}.tutorial-progress{margin-top:8px;color:#aaa0bd;font-size:11px}.tutorial-actions{display:grid;grid-template-columns:1fr 2fr;gap:8px}.tutorial-actions button{min-height:44px}.tutorial-actions .secondary{margin-top:0}.tutorial-focus{position:relative!important;z-index:94!important;box-shadow:0 0 0 5px #ffc94a,0 0 0 10px rgba(255,244,205,.75),0 0 28px #ffc94a!important}.tutorial-focus.pause-button{position:absolute!important}
     .handedness-wrap{position:relative;margin:0 0 13px}.handedness{display:grid;grid-template-columns:1fr 1fr 32px;gap:6px;margin:0 auto;max-width:290px}.hand-choice,.hand-help-button{min-height:34px;border:2px solid #5c4b71;background:#27203a;color:#c7bdd4;box-shadow:2px 2px 0 #080711;font-size:12px;font-weight:900;cursor:pointer}.hand-choice.active{border-color:#fff4cd;background:#ffc94a;color:#241a35}.hand-help-button{border-color:#fff4cd;color:#fff4cd;font-size:17px}.hand-help{display:none;margin:9px auto 0;max-width:300px;padding:9px 10px;border:2px solid #fff4cd;background:#27203a;color:#fff;font-size:12px;line-height:1.45}.hand-help.active{display:block}.left-handed .question-layout .jump{order:1}.left-handed .question-layout .kana-panel{order:2}
+    .mode-panel{display:grid;gap:6px;margin:8px auto 10px;max-width:310px}.mode-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mode-choice{min-height:34px;border:2px solid #5c4b71;background:#27203a;color:#c7bdd4;box-shadow:2px 2px 0 #080711;font-size:11px;font-weight:900;cursor:pointer}.mode-choice.active{border-color:#fff4cd;background:#ffc94a;color:#241a35}.brand-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.brand-link{display:grid;place-items:center;min-height:34px;border:2px solid #5c4b71;background:#27203a;color:#fff4cd;text-decoration:none;font-size:10px;box-shadow:2px 2px 0 #080711}.brand-wordmark{display:block;margin:9px auto 0;color:#ffc94a;text-decoration:none;font-size:10px;letter-spacing:.15em}.result-brand-actions{margin:10px 0}.title .title-card h1{font-size:clamp(22px,6.7vw,34px)}
     .pause-menu{position:absolute;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(10,8,18,.82)}.pause-menu.active{display:flex}.pause-panel{width:100%;max-width:360px;padding:24px 20px;border:4px solid #fff4cd;background:#171526;box-shadow:8px 8px 0 #080711;color:#fff;text-align:center}.pause-panel h2{margin:0 0 14px;color:#ffc94a}.pause-panel .secondary{color:#171526}.pause-hand-label{margin:0 0 7px;color:#c7bdd4;font-size:12px}.pause-handedness{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:15px}.pause-hand-choice{min-height:38px;border:3px solid #5c4b71;background:#27203a;color:#c7bdd4;box-shadow:3px 3px 0 #080711;font-size:12px;font-weight:900;cursor:pointer}.pause-hand-choice.active{border-color:#fff4cd;background:#ffc94a;color:#241a35}.danger{width:100%;min-height:54px;margin-top:12px;border:3px solid #ffd0bd;background:#a9262a;color:#fff;font-weight:900;box-shadow:4px 4px 0 #080711;cursor:pointer}
     @media(max-height:670px){.title-card{padding:18px}.title .title-card{top:-12px}.crest{font-size:34px}.title-copy{margin-bottom:12px}.kana-panel{min-height:88px}.question-layout .jump{width:88px;height:88px}.kana{font-size:44px}.status{top:96px}}
   </style>
@@ -83,8 +84,18 @@
     </nav>
     <div class="title-card">
       <div class="crest">☀</div>
-      <h1>AMATERASU<br>LEARNING RUNNER</h1>
+      <h1 id="gameTitle">HIRAGANA<br>LEARNING RUNNER</h1>
       <p id="titleRule" class="title-rule">JUMP WHEN SOUND = KANA</p>
+      <div class="mode-panel">
+        <div class="mode-row" role="group" aria-label="Kana script">
+          <button class="mode-choice script-choice active" data-script="hiragana" type="button">HIRAGANA</button>
+          <button class="mode-choice script-choice" data-script="katakana" type="button">KATAKANA</button>
+        </div>
+        <div class="mode-row" role="group" aria-label="Learning set">
+          <button class="mode-choice course-choice active" data-course="basic" type="button">BASIC</button>
+          <button class="mode-choice course-choice" data-course="extended" type="button">EXTENDED</button>
+        </div>
+      </div>
       <div class="handedness-wrap">
         <div class="handedness" role="group" aria-label="Control side">
           <button id="rightHandBtn" class="hand-choice active" type="button">RIGHT</button>
@@ -94,6 +105,8 @@
         <div id="handHelp" class="hand-help" role="note">Choose which side of the screen has the JUMP button.</div>
       </div>
       <button id="startBtn" class="primary">START</button>
+      <div class="brand-actions"><button id="shareBtn" class="brand-link" type="button">SHARE</button><a class="brand-link" href="https://kamixnihongo.com/" target="_blank" rel="noopener">WEBSITE</a></div>
+      <a class="brand-wordmark" href="https://kamixnihongo.com/" target="_blank" rel="noopener">KAMIXNIHONGO.COM</a>
     </div>
   </section>
 
@@ -169,6 +182,7 @@
       <p id="learningTip" class="tip"></p>
       <button id="retryBtn" class="primary">RUN AGAIN</button>
       <button id="titleBtn" class="secondary">TITLE</button>
+      <div class="brand-actions result-brand-actions"><button id="resultShareBtn" class="brand-link" type="button">SHARE RESULT</button><a class="brand-link" href="https://kamixnihongo.com/" target="_blank" rel="noopener">KAMIXNIHONGO</a></div>
       </div>
     </div>
   </section>
@@ -200,14 +214,24 @@
     zh:{menu:'查看玩法',back:'返回',next:'下一步',done:'开始',steps:[['平假名区域','听声音，并确认这里显示的平假名。'],['跳跃按钮','声音与平假名相同时点击跳跃；不同时不要点击。'],['暂停按钮','可随时暂停游戏、重新查看教程、返回标题或放弃。']]},
     ko:{menu:'게임 방법',back:'이전',next:'다음',done:'시작',steps:[['히라가나 영역','소리를 듣고 여기에 표시되는 히라가나를 확인합니다.'],['점프 버튼','소리와 히라가나가 같으면 점프를 누르고, 다르면 누르지 않습니다.'],['일시정지 버튼','게임을 멈추고 튜토리얼 확인, 타이틀 이동, 포기를 선택할 수 있습니다.']]}
   };
+  const scriptTutorialUi={
+    en:{hiragana:['HIRAGANA AREA','Listen to the sound and check the hiragana shown here.'],katakana:['KATAKANA AREA','Listen to the sound and check the katakana shown here.']},
+    ja:{hiragana:['ひらがなエリア','音声を聞いて、ここに表示されるひらがなを確認します。'],katakana:['カタカナエリア','音声を聞いて、ここに表示されるカタカナを確認します。']},
+    es:{hiragana:['ÁREA DE HIRAGANA','Escucha el sonido y mira el hiragana que aparece aquí.'],katakana:['ÁREA DE KATAKANA','Escucha el sonido y mira el katakana que aparece aquí.']},
+    zh:{hiragana:['平假名区域','听声音，并确认这里显示的平假名。'],katakana:['片假名区域','听声音，并确认这里显示的片假名。']},
+    ko:{hiragana:['히라가나 영역','소리를 듣고 여기에 표시되는 히라가나를 확인합니다.'],katakana:['가타카나 영역','소리를 듣고 여기에 표시되는 가타카나를 확인합니다.']}
+  };
   const reviewUi={
     en:'TAP A CARD TO HEAR IT AGAIN',ja:'文字をタップして、音を復習しよう',es:'TOCA UNA TARJETA PARA OÍRLA DE NUEVO',zh:'点击文字卡片，再听一次发音',ko:'글자 카드를 눌러 소리를 다시 들어 보세요'
   };
   const jumpCancelUi={en:'CANCEL JUMP',ja:'ジャンプ取消',es:'CANCELAR SALTO',zh:'取消跳跃',ko:'점프 취소'};
   const reviewStatusUi={en:{correct:'CORRECT',wrong:'WRONG'},ja:{correct:'正解',wrong:'間違い'},es:{correct:'CORRECTO',wrong:'INCORRECTO'},zh:{correct:'正确',wrong:'错误'},ko:{correct:'정답',wrong:'오답'}};
+  const zoraResultMessages={en:['KEEP LISTENING AND RUN AGAIN!','ZORA POWERS UP!','AN AMAZING ZORA RUN!'],ja:['一音ずつ覚えて、また進もう！','ゾラがパワーアップしました！','ゾラのすばらしい走りでした！'],es:['¡ESCUCHA Y VUELVE A CORRER!','¡ZORA AUMENTA SU PODER!','¡UNA GRAN CARRERA DE ZORA!'],zh:['继续听音，再试一次！','佐拉升级了！','佐拉完成了精彩的奔跑！'],ko:['한 음씩 익히고 다시 달려요!','조라가 파워 업 했어요!','조라의 멋진 질주였어요!']};
   const languageCodes={en:'en',ja:'ja',es:'es',zh:'zh-CN',ko:'ko'};
   let titleLanguage='en';
   try{titleLanguage=localStorage.getItem('amaterasu-language-v2')||'en'}catch(_){}
+  let scriptMode='hiragana',courseMode='basic';
+  try{scriptMode=localStorage.getItem('amaterasu-script-v1')||'hiragana';courseMode=localStorage.getItem('amaterasu-course-v1')||'basic'}catch(_){}
   let leftHanded=false;
   try{leftHanded=localStorage.getItem('amaterasu-left-handed-v1')==='yes'}catch(_){}
   function applyHandedness(value){
@@ -231,10 +255,30 @@
     if($('tutorial').classList.contains('active'))renderTutorialStep();
     try{localStorage.setItem('amaterasu-language-v2',titleLanguage)}catch(_){}
   }
+  function applyLearningMode(script=scriptMode,course=courseMode){
+    scriptMode=script==='katakana'?'katakana':'hiragana';courseMode=course==='extended'?'extended':'basic';
+    const scriptName=scriptMode.toUpperCase(),title=`${scriptName} LEARNING RUNNER`;
+    $('gameTitle').innerHTML=`${scriptName}<br>LEARNING RUNNER`;document.title=title;
+    document.querySelectorAll('.script-choice').forEach(button=>{const active=button.dataset.script===scriptMode;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});
+    document.querySelectorAll('.course-choice').forEach(button=>{const active=button.dataset.course===courseMode;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});
+    try{localStorage.setItem('amaterasu-script-v1',scriptMode);localStorage.setItem('amaterasu-course-v1',courseMode)}catch(_){}
+    if($('tutorial').classList.contains('active'))renderTutorialStep();
+  }
   applyHandedness(leftHanded);
   applyTitleLanguage(titleLanguage);
   function tr(){return locales[titleLanguage]}
-  const kanaSet = ['あ','い','う','え','お','か','き','く','け','こ','さ','し','す','せ','そ','た','ち','つ','て','と','な','に','ぬ','ね','の','は','ひ','ふ','へ','ほ','ま','み','む','め','も','や','ゆ','よ','ら','り','る','れ','ろ','わ','を','ん'];
+  const KANA_SETS={
+    hiragana:{
+      basic:['あ','い','う','え','お','か','き','く','け','こ','さ','し','す','せ','そ','た','ち','つ','て','と','な','に','ぬ','ね','の','は','ひ','ふ','へ','ほ','ま','み','む','め','も','や','ゆ','よ','ら','り','る','れ','ろ','わ','を','ん'],
+      extended:['が','ぎ','ぐ','げ','ご','ざ','じ','ず','ぜ','ぞ','だ','ぢ','づ','で','ど','ば','び','ぶ','べ','ぼ','ぱ','ぴ','ぷ','ぺ','ぽ','きゃ','きゅ','きょ','しゃ','しゅ','しょ','ちゃ','ちゅ','ちょ','にゃ','にゅ','にょ','ひゃ','ひゅ','ひょ','みゃ','みゅ','みょ','りゃ','りゅ','りょ','ぎゃ','ぎゅ','ぎょ','じゃ','じゅ','じょ','びゃ','びゅ','びょ','ぴゃ','ぴゅ','ぴょ']
+    },
+    katakana:{
+      basic:['ア','イ','ウ','エ','オ','カ','キ','ク','ケ','コ','サ','シ','ス','セ','ソ','タ','チ','ツ','テ','ト','ナ','ニ','ヌ','ネ','ノ','ハ','ヒ','フ','ヘ','ホ','マ','ミ','ム','メ','モ','ヤ','ユ','ヨ','ラ','リ','ル','レ','ロ','ワ','ヲ','ン'],
+      extended:['ガ','ギ','グ','ゲ','ゴ','ザ','ジ','ズ','ゼ','ゾ','ダ','ヂ','ヅ','デ','ド','バ','ビ','ブ','ベ','ボ','パ','ピ','プ','ペ','ポ','キャ','キュ','キョ','シャ','シュ','ショ','チャ','チュ','チョ','ニャ','ニュ','ニョ','ヒャ','ヒュ','ヒョ','ミャ','ミュ','ミョ','リャ','リュ','リョ','ギャ','ギュ','ギョ','ジャ','ジュ','ジョ','ビャ','ビュ','ビョ','ピャ','ピュ','ピョ']
+    }
+  };
+  function activeKanaSet(){return KANA_SETS[scriptMode][courseMode]}
+  applyLearningMode();
   const stages = [
     {at:0,name:'神社',backgrounds:['1.webp'],sky:['#67b8ec','#d8eff7'],ground:'#65513e',accent:'#f2c35e',jump:['石灯籠','石'],duck:['注連縄']},
     {at:700,name:'桜並木',backgrounds:['2.webp'],sky:['#79c8ee','#f7d8df'],ground:'#66513c',accent:'#f4a9be',jump:['落ちた枝','庭石'],duck:['垂れ下がる桜の枝']},
@@ -288,6 +332,16 @@
     normal:'asset/charactor/amaterasu/nomal.png',
     super:'asset/charactor/amaterasu/super.png'
   };
+  const ZORA_ASSETS={
+    sweatsuit_walk:{frames:8},sweatsuit_jump:{frames:8},sweatsuit_damage:{frames:5},sweatsuit_motor:{frames:2},sweatsuit_to_uniform:{frames:8},
+    uniform_walk:{frames:8},uniform_jump:{frames:8},uniform_damage:{frames:5},uniform_motor:{frames:2},uniform_to_scooter:{frames:8},
+    scooter_damage:{frames:7},scooter_dash_jump:{frames:12}
+  };
+  const zoraSprites={};
+  function getZoraSprite(key){
+    if(zoraSprites[key])return zoraSprites[key];const asset=ZORA_ASSETS[key];if(!asset)return null;
+    const img=new Image();zoraSprites[key]=img;img.onload=()=>{zoraSprites[key]=removeSpriteBackground(img)};img.src=`asset/charactor/zora/${key}.png`;return null;
+  }
   // User-facing frame numbers are 1-based; canvas source indexes are 0-based.
   const CHARACTER_FRAMES = {
     stand:0, walk:[1,2,3,4], jump:5, land:6, hit:7, fall:8,
@@ -365,6 +419,7 @@
   function later(fn,ms){const id=setTimeout(fn,ms);timers.push(id);return id} function clearTimers(){timers.forEach(clearTimeout);timers=[]}
   function power(){let p=powers[0];for(const x of powers)if(state.combo>=x.at)p=x;return p}
   function characterForm(){return state.combo>=20?'super':state.combo>=3?'normal':'lux'}
+  function zoraForm(){return state.combo>=20?'scooter':state.combo>=3?'uniform':'sweatsuit'}
   function setCharacterAnimation(type,duration,details={}){
     const start=performance.now();
     state.characterAnim={type,start,end:start+duration,...details};
@@ -437,7 +492,7 @@
       for(let i=3;i<data.length;i+=4){if(data[i]<255){alreadyTransparent=true;break}}
       if(alreadyTransparent)return c;
       const seen=new Uint8Array(total),stack=new Int32Array(total);let top=0;
-      const pale=i=>{const p=i*4;return data[p]>238&&data[p+1]>238&&data[p+2]>238};
+      const pale=i=>{const p=i*4;return (data[p]>238&&data[p+1]>238&&data[p+2]>238)||(data[p]<35&&data[p+1]>225&&data[p+2]>225)};
       const add=i=>{if(i>=0&&i<total&&!seen[i]&&pale(i)){seen[i]=1;stack[top++]=i}};
       for(let px=0;px<c.width;px++){add(px);add((c.height-1)*c.width+px)}
       for(let py=1;py<c.height-1;py++){add(py*c.width);add(py*c.width+c.width-1)}
@@ -452,9 +507,10 @@
   const titleRunnerContext=$('titleRunnerCanvas').getContext('2d');
   function animateTitleRunner(now){
     titleRunnerContext.clearRect(0,0,140,140);
-    if(ui.title.classList.contains('active')&&characterSprites.normal){
-      const frame=CHARACTER_FRAMES.walk[Math.floor(now/140)%CHARACTER_FRAMES.walk.length];
-      titleRunnerContext.drawImage(characterSprites.normal,frame*256,0,256,256,0,0,140,140);
+    const titleZora=getZoraSprite('uniform_walk');
+    if(ui.title.classList.contains('active')&&titleZora instanceof HTMLCanvasElement){
+      const frame=Math.floor(now/120)%8;
+      titleRunnerContext.drawImage(titleZora,frame*256,0,256,256,0,0,140,140);
     }
     requestAnimationFrame(animateTitleRunner);
   }
@@ -520,13 +576,13 @@
   }
   function nextMatch(){if(!state.matchDeck.length)refillMatchDeck();const match=state.matchDeck.shift();state.matchHistory.push(match);state.matchHistory=state.matchHistory.slice(-2);return match}
   function refillKanaDeck(){
-    const deck=[...kanaSet];for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+    const deck=[...activeKanaSet()];for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
     if(deck.length>1&&deck[0]===state.lastKana)[deck[0],deck[1]]=[deck[1],deck[0]];state.kanaDeck=deck;
   }
   function nextKana(){if(!state.kanaDeck.length)refillKanaDeck();const kana=state.kanaDeck.shift();state.lastKana=kana;return kana}
   function balancedDifferentKana(audio){
     let least=Infinity,candidates=[];
-    kanaSet.forEach(kana=>{if(kana===audio)return;const count=state.shownCounts.get(kana)||0;if(count<least){least=count;candidates=[kana]}else if(count===least)candidates.push(kana)});
+    activeKanaSet().forEach(kana=>{if(kana===audio)return;const count=state.shownCounts.get(kana)||0;if(count<least){least=count;candidates=[kana]}else if(count===least)candidates.push(kana)});
     return candidates[Math.floor(Math.random()*candidates.length)];
   }
   function question(){
@@ -569,7 +625,7 @@
   let tutorialShownThisSession=false,tutorialStep=0,tutorialFromPause=false;
   const tutorialTargets=['kanaPanel','jumpBtn','pauseBtn'];
   function renderTutorialStep(){
-    const copy=tourUi[titleLanguage],step=copy.steps[tutorialStep];
+    const copy=tourUi[titleLanguage],step=tutorialStep===0?scriptTutorialUi[titleLanguage][scriptMode]:copy.steps[tutorialStep];
     tutorialTargets.forEach(id=>$(id).classList.remove('tutorial-focus'));
     $(tutorialTargets[tutorialStep]).classList.add('tutorial-focus');
     $('tutorialTitle').textContent=step[0];$('tutorialBody').textContent=step[1];
@@ -582,7 +638,7 @@
   function openTutorial(fromPause=false){
     tutorialFromPause=fromPause;tutorialStep=0;state.tutorialActive=true;ui.pause.disabled=true;ui.pauseMenu.classList.remove('active');
     if(!fromPause){state.phase='idle';state.phaseT=0;state.scroll=0;state.distance=0;state.playerY=0;state.playerV=0;state.wasAirborne=false;state.characterAnim=null}
-    ui.kana.textContent='あ';$('tutorial').classList.add('active');renderTutorialStep();$('tutorialNext').focus();
+    ui.kana.textContent=activeKanaSet()[0];$('tutorial').classList.add('active');renderTutorialStep();$('tutorialNext').focus();
   }
   function closeTutorial(){
     $('tutorial').classList.remove('active');tutorialTargets.forEach(id=>$(id).classList.remove('tutorial-focus'));
@@ -619,7 +675,8 @@
     ui.result.style.backgroundImage=`linear-gradient(rgba(18,13,30,.42),rgba(18,13,30,.7)),url("asset/background/${resultBackground}")`;
     $('resultScore').textContent=state.score.toLocaleString();$('resultDistance').textContent=Math.floor(state.distance).toLocaleString();$('resultCombo').textContent=state.maxCombo;
     $('resultAccuracy').textContent=(state.answered?state.correct/state.answered*100:0).toFixed(1)+'%';$('resultAnswered').textContent=text.answers(state.answered);
-    $('resultMessage').textContent=state.maxCombo>=20?text.messages[2]:state.maxCombo>=3?text.messages[1]:text.messages[0];
+    const resultMessages=scriptMode==='katakana'?zoraResultMessages[titleLanguage]:text.messages;
+    $('resultMessage').textContent=state.maxCombo>=20?resultMessages[2]:state.maxCombo>=3?resultMessages[1]:resultMessages[0];
     const list=$('kanaList');list.innerHTML='';
     state.reviewHistory.forEach(({kana,ok})=>{const e=document.createElement('button'),status=reviewStatusUi[titleLanguage][ok?'correct':'wrong'];e.type='button';e.className=`kana-tag ${ok?'correct':'wrong'}`;e.textContent=kana;e.setAttribute('aria-label',`${kana}・${status}・${reviewUi[titleLanguage]}`);e.addEventListener('click',()=>speak(kana,false));list.appendChild(e)});
     $('learningTip').textContent=text.tip(state.correct);show('result');
@@ -698,6 +755,30 @@
     }
     ctx.shadowBlur=0;ctx.fillStyle='rgba(157,217,239,.72)';ctx.fillRect(0,ground+14,W,3);ctx.restore();
   }
+  function drawZoraCharacter(now,px,py,ground,transitionY,transitionProgress,p){
+    let form=zoraForm();const anim=state.characterAnim;let key,frame=0,frames=1;
+    if(state.stageTransition){
+      key=form==='scooter'?'scooter_dash_jump':`${form}_motor`;frames=ZORA_ASSETS[key].frames;
+      frame=form==='scooter'?Math.min(frames-1,6+Math.floor(transitionProgress*(frames-6))):Math.floor(transitionProgress*frames)%frames;
+    }else if(anim?.type==='power'&&anim.from!==anim.to){
+      key=anim.from==='lux'?'sweatsuit_to_uniform':'uniform_to_scooter';frames=ZORA_ASSETS[key].frames;
+      frame=Math.min(frames-1,Math.floor(((now-anim.start)/(anim.end-anim.start))*frames));
+    }else if(anim?.type==='hit'||anim?.type==='defeated'||anim?.type==='fall'){
+      form=anim.form==='super'?'scooter':anim.form==='normal'?'uniform':'sweatsuit';
+      key=form==='scooter'?'scooter_damage':`${form}_damage`;frames=ZORA_ASSETS[key].frames;
+      frame=anim.type==='defeated'||anim.type==='fall'?frames-1:Math.min(frames-1,Math.floor(((now-anim.start)/(anim.end-anim.start))*frames));
+    }else if(anim?.type==='land'){
+      key=form==='scooter'?'scooter_dash_jump':`${form}_jump`;frames=ZORA_ASSETS[key].frames;frame=frames-1;
+    }else if(state.playerY<-3){
+      key=form==='scooter'?'scooter_dash_jump':`${form}_jump`;frames=ZORA_ASSETS[key].frames;frame=Math.floor(state.phaseT*9)%frames;
+    }else if(form==='scooter'){
+      key='scooter_dash_jump';frames=6;frame=(state.tutorialActive||state.starting)?0:Math.floor(state.scroll/20)%frames;
+    }else{
+      key=`${form}_walk`;frames=ZORA_ASSETS[key].frames;frame=(state.tutorialActive||state.starting)?0:Math.floor(state.scroll/18)%frames;
+    }
+    const sprite=getZoraSprite(key),size=Math.max(52,Math.min(126,W*.32,H*.48)),drawY=Math.max(2,ground-size+8+state.playerY+transitionY);
+    if(sprite instanceof HTMLCanvasElement){ctx.drawImage(sprite,frame*256,0,256,256,px-size*.5,drawY,size,size)}else drawFallbackCharacter(px,py,p);
+  }
   function drawWorld(dt){const si=stageIndex(),s=stages[si],p=power(),ground=H*.84;ctx.save();if(state.shake>0){ctx.translate((Math.random()-.5)*state.shake,(Math.random()-.5)*state.shake);if(dt>0)state.shake*=.88}const hasBackground=drawStageBackground(si);if(!hasBackground){drawSky(s);mountains(s.ground,ground,90,170,state.scroll*.13);mountains(s.accent,ground+12,58,115,state.scroll*.28)}
     if(si===2){drawWaveStageBridge(ground)}else if(si===7){drawSageCloudPath(ground)}else{ctx.fillStyle=hasBackground?'rgba(24,18,28,.24)':s.ground;ctx.fillRect(0,ground,W,H-ground);ctx.fillStyle=s.accent;ctx.fillRect(0,ground,W,4);for(let x=-(state.scroll%48);x<W;x+=48){ctx.fillStyle='#ffffff14';ctx.fillRect(x,ground+18,30,5)}}
     if(state.phase==='question'){const gx=W*.52,gg=ctx.createLinearGradient(gx,0,W,0);gg.addColorStop(0,'rgba(255,255,255,0)');gg.addColorStop(.32,'rgba(255,255,255,.78)');gg.addColorStop(1,'rgba(235,245,255,.96)');ctx.fillStyle=gg;ctx.fillRect(gx,80,W-gx,ground-80);for(let i=0;i<5;i++){ctx.fillStyle=`rgba(255,255,255,${.18+i*.05})`;ctx.beginPath();ctx.arc(gx+40+i*42,ground*.48+(i%2)*35,60,0,Math.PI*2);ctx.fill()}}
@@ -714,6 +795,7 @@
     const transitionY=state.stageTransition?-22-Math.sin(transitionProgress*Math.PI)*18:0,py=Math.max(38,ground-31+state.playerY+transitionY);if(p.aura){ctx.shadowColor=p.aura;ctx.shadowBlur=28;ctx.fillStyle=p.aura+'55';ctx.beginPath();ctx.arc(px,py,45+Math.sin(state.phaseT*8)*4,0,Math.PI*2);ctx.fill()}ctx.shadowBlur=0;
     if(state.characterAnim&&now>=state.characterAnim.end)state.characterAnim=null;
     const anim=state.characterAnim;
+    if(scriptMode==='katakana')drawZoraCharacter(now,px,py,ground,transitionY,transitionProgress,p);else{
     let form=characterForm(),frame;
     if(state.stageTransition){
       form=characterForm();frame=transitionProgress<.48?CHARACTER_FRAMES.float:CHARACTER_FRAMES.floatDash;
@@ -750,6 +832,7 @@
       // Lightweight fallback shown only while the external sprite is loading.
       drawFallbackCharacter(px,py,p);
     }
+    }
     if(state.obstacle)drawObstacle(state.obstacle,ground,s,'front');
     state.particles=state.particles.filter(a=>{a.life-=dt;a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=330*dt;if(a.life<=0)return false;ctx.globalAlpha=a.life;ctx.fillStyle=a.color;ctx.fillRect(a.x,a.y,5,5);ctx.globalAlpha=1;return true});ctx.restore()}
   function loop(now){
@@ -776,6 +859,8 @@
 
   document.querySelectorAll('.language-choice').forEach(button=>button.addEventListener('click',()=>applyTitleLanguage(button.dataset.language)));
   document.querySelectorAll('.tutorial-language').forEach(button=>button.addEventListener('click',()=>applyTitleLanguage(button.dataset.language)));
+  document.querySelectorAll('.script-choice').forEach(button=>button.addEventListener('click',()=>{applyLearningMode(button.dataset.script,courseMode);tutorialShownThisSession=false}));
+  document.querySelectorAll('.course-choice').forEach(button=>button.addEventListener('click',()=>{applyLearningMode(scriptMode,button.dataset.course);tutorialShownThisSession=false}));
   $('rightHandBtn').addEventListener('click',()=>applyHandedness(false));$('leftHandBtn').addEventListener('click',()=>applyHandedness(true));
   $('pauseRightHandBtn').addEventListener('click',()=>applyHandedness(false));$('pauseLeftHandBtn').addEventListener('click',()=>applyHandedness(true));
   $('handHelpBtn').addEventListener('click',()=>{const open=$('handHelp').classList.toggle('active');$('handHelpBtn').setAttribute('aria-expanded',String(open))});
@@ -791,6 +876,12 @@
   document.addEventListener('pointerdown',unlockTitleMusic,{passive:true});
   document.addEventListener('touchstart',unlockTitleMusic,{passive:true});
   document.addEventListener('keydown',unlockTitleMusic);
+  async function shareGame(button,withResult=false){
+    const title=`${scriptMode.toUpperCase()} LEARNING RUNNER`,url='https://yoootooo.github.io/Amaterasu-Learning-Runner/';
+    const result=withResult?` Score: ${state.score.toLocaleString()} / ${Math.floor(state.distance)}m`:'',text=`${title}${result} #JapaneseLearning #Kana`;
+    try{if(navigator.share){await navigator.share({title,text,url});return}await navigator.clipboard.writeText(`${text} ${url}`);const before=button.textContent;button.textContent='COPIED!';later(()=>button.textContent=before,1200)}catch(_){}
+  }
+  $('shareBtn').addEventListener('click',()=>shareGame($('shareBtn')));$('resultShareBtn').addEventListener('click',()=>shareGame($('resultShareBtn'),true));
   document.addEventListener('click',event=>{const button=event.target instanceof Element?event.target.closest('button'):null;if(button&&!button.disabled)playMovementSound(clickAudio)});
   showTitle();
 })();
