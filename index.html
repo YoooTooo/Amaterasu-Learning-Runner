@@ -413,7 +413,7 @@
   const state = {running:false,paused:false,tutorialActive:false,starting:false,transitioning:false,transitionPending:null,stageTransition:null,hearts:3,combo:0,maxCombo:0,score:0,distance:0,answered:0,correct:0,jumpReady:false,accepting:false,question:null,token:0,muted:false,musicMuted:false,voiceSpeaking:false,phase:'idle',phaseT:0,obstacle:null,stage:0,practiced:new Map(),reviewHistory:[],matchDeck:[],matchHistory:[],kanaDeck:[],shownCounts:new Map(),lastKana:'',last:0,scroll:0,playerY:0,playerV:0,wasAirborne:false,characterAnim:null,hitEffect:null,shake:0,particles:[]};
   const ctx = ui.canvas.getContext('2d'); let W=390,H=520,dpr=1,raf=0,timers=[];
   let audioContext=null;
-  const JUMP_VELOCITY=-720,JUMP_GRAVITY=1250,JUMP_CEILING_RATIO=.42,OBSTACLE_SPAWN_AHEAD=105,OBSTACLE_CONTACT_AHEAD=25,AIR_OBSTACLE_HEIGHT=195,STAGE_QUESTION_GUARD_DISTANCE=230;
+  const JUMP_VELOCITY=-560,JUMP_GRAVITY=1250,JUMP_CEILING_RATIO=.30,OBSTACLE_SPAWN_AHEAD=105,OBSTACLE_CONTACT_AHEAD=25,AIR_OBSTACLE_HEIGHT=195,GROUND_CLEARANCE_Y=-72,AIR_COLLISION_Y=-45,STAGE_QUESTION_GUARD_DISTANCE=230;
 
   function show(which){[ui.title,ui.game,ui.result].forEach(x=>x.classList.remove('active'));ui[which].classList.add('active')}
   function makeMusic(src,volume){const audio=new Audio();audio.preload='none';audio.loop=true;audio.normalVolume=volume;audio.volume=volume;audio.src=src;return audio}
@@ -657,9 +657,9 @@
     tick();
   }
   function resolve(token){if(!state.running||token!==state.token)return;const q=state.question,stageNumber=stageIndex();state.phase='reveal';state.phaseT=0;const type=q.match?'jump':'duck',choices=stageObstacleSets[stageNumber][type],assetKey=choices[Math.floor(Math.random()*choices.length)],asset=obstacleAssets[assetKey];state.obstacle={type,x:playerScreenX()+OBSTACLE_SPAWN_AHEAD,assetKey,variant:Math.floor(Math.random()*(asset.frames||1)),token,resolved:false};ui.count.textContent='';setStatus(q.match?tr().match:tr().different);if(state.jumpReady){state.playerV=JUMP_VELOCITY;state.playerY=-1;state.wasAirborne=true;state.characterAnim=null;playMovementSound(jumpAudio)}}
-  function judge(token){
+  function judge(token,collided){
     if(!state.running||token!==state.token)return;
-    const ok=state.jumpReady===state.question.match,previousForm=characterForm();state.answered++;state.reviewHistory.push({kana:state.question.shown,ok});
+    const ok=!collided,previousForm=characterForm();state.answered++;state.reviewHistory.push({kana:state.question.shown,ok});
     if(ok){
       state.correct++;state.combo++;state.maxCombo=Math.max(state.maxCombo,state.combo);state.score+=100+state.combo*10;playCorrectSound(state.combo);
       const milestone=powers.find(p=>p.at===state.combo),nextForm=characterForm();
@@ -855,7 +855,10 @@
       drawObstacle(obstacle,ground,s,'back');
       if(!obstacle.resolved&&obstacle.x<=playerScreenX()+OBSTACLE_CONTACT_AHEAD){
         obstacle.resolved=true;
-        judge(obstacle.token);
+        // Ground obstacles hurt unless the character has cleared them. Upper
+        // obstacles (torii crossbars, signs, branches, etc.) hurt while airborne.
+        const collided=obstacle.type==='jump'?state.playerY>GROUND_CLEARANCE_Y:state.playerY<AIR_COLLISION_Y;
+        judge(obstacle.token,collided);
       }
     }
     const now=performance.now(),transitionProgress=state.stageTransition?Math.min(1,(now-state.stageTransition.start)/state.stageTransition.duration):0;
