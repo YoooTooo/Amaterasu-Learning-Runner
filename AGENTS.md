@@ -34,9 +34,9 @@ git diff --check
 - Current learning script: 46 basic hiragana.
 - Sounds are drawn from a shuffled 46-character deck with no repeats until the deck is exhausted.
 - Displayed mismatch characters prioritize the least-used characters.
-- Question speech is browser Web Speech, repeated twice at rate 0.52.
+- Hiragana questions use the fixed Female 2 → `amaterasu.pth` MP3 set, repeated twice; Web Speech is only a load-error fallback and remains the Katakana source.
 - Result cards speak once.
-- Speech aliases: `は→ハ`, `へ→ヘ`, `を→ヲ` to avoid particle pronunciation.
+- The fixed Hiragana set contains 46 Basic and 58 Extended sounds under `asset/audio/kana/amaterasu/`.
 - BGM stays at absolute 1% during speech rather than stopping.
 - Tutorial and `3, 2, 1, GO!` freeze the world.
 - Lux uses standing frame 1 during the start countdown and walks only after it ends.

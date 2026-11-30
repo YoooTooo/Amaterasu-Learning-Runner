@@ -42,7 +42,8 @@ asset/
     BGM/                       Title and stage music
       stage5/                  Horror ambience and doll cues
     SE/                        UI, jump, landing, damage, timer, correct sounds
-    kana/                      Downloaded kana audio retained for reference
+    kana/                      Kana pronunciation assets and source manifest
+      amaterasu/               Active Hiragana MP3s (Basic and Extended)
   background/                  Original PNGs and runtime-optimized WebPs
   charactor/                   Character sprite strips (legacy spelling retained)
     amaterasu/
@@ -78,16 +79,16 @@ The active mode currently uses these 46 basic hiragana:
 らりるれろ わをん
 ```
 
-Speech uses the browser Web Speech API with a local Japanese voice when available.
+Hiragana uses fixed MP3 files under `asset/audio/kana/amaterasu/`. They were generated in row-sized context with VOICEPEAK `Japanese Female 2`, converted through Applio `amaterasu.pth`, split on the silent gaps, and normalized. Basic contains 46 files and Extended contains 58.
 
-- Game questions and replay button: speak twice with a pause.
+- Game questions and replay button: play the fixed file twice with a short pause.
 - Result cards: speak once.
-- Rate: `0.52`
-- Volume: maximum Web Speech volume (`1`).
-- `は`, `へ`, and `を` are passed to speech synthesis as `ハ`, `ヘ`, and `ヲ` to prevent particle readings such as “wa”.
+- Files load on demand; the game does not preload all 104 files at startup.
+- `ん` comes from a deliberately lengthened `ンー` source. `は`, `へ`, and `を` were generated from `ハ`, `ヘ`, and `ヲ` to prevent particle readings.
 - While speaking, BGM continues at an absolute volume of 1% and returns to its configured level afterward.
+- Katakana currently uses Web Speech. Web Speech is also the fallback if a Hiragana MP3 cannot be played.
 
-Downloaded kana files under `asset/audio/kana/` are retained but are not the active pronunciation source.
+The older Wikimedia files elsewhere under `asset/audio/kana/` are retained for reference but are not the active Hiragana source.
 
 ## Characters and animation
 
