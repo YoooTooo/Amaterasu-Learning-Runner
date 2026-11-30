@@ -360,12 +360,13 @@
     super:'asset/charactor/amaterasu/super.png'
   };
   const ZORA_ASSETS={
-    sweatsuit_walk:{frames:8},sweatsuit_jump:{frames:8},sweatsuit_damage:{frames:5},sweatsuit_motor:{frames:2},sweatsuit_to_uniform:{frames:8},
+    sweatsuit_walk:{frames:5},sweatsuit_jump:{frames:8},sweatsuit_damage:{frames:5},sweatsuit_motor:{frames:2},sweatsuit_to_uniform:{frames:8},
     uniform_walk:{frames:5},uniform_jump:{frames:8},uniform_damage:{frames:5},uniform_motor:{frames:2},uniform_to_scooter:{frames:8},
     scooter_damage:{frames:7},scooter_dash_jump:{frames:12}
   };
   const ZORA_MOTION={
     walk:[0,1,2,3,4,5,6,7],
+    sweatsuitWalk:[1,2,3,4],
     uniformWalk:[1,2,3,4],
     scooterRide:[0,1,2,3,4,3,2,1],
     jump:{launch:1,rise:2,high:3,apex:4,fall:5,land:6,stand:7},
@@ -849,7 +850,7 @@
       frame=(state.tutorialActive||state.starting)?sequence[0]:sequence[Math.floor(state.scroll/22)%sequence.length];
     }else{
       key=`${form}_walk`;frames=ZORA_ASSETS[key].frames;
-      const sequence=form==='uniform'?ZORA_MOTION.uniformWalk:ZORA_MOTION.walk;
+      const sequence=form==='uniform'?ZORA_MOTION.uniformWalk:form==='sweatsuit'?ZORA_MOTION.sweatsuitWalk:ZORA_MOTION.walk;
       frame=(state.tutorialActive||state.starting)?0:sequence[Math.floor(state.scroll/20)%sequence.length];
     }
     const sprite=getZoraSprite(key),size=Math.max(52,Math.min(126,W*.32,H*.48)),groundingOffset=key==='sweatsuit_walk'?size*.08:0,drawY=Math.max(2,ground-size+8+state.playerY+transitionY+groundingOffset);
