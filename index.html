@@ -361,11 +361,12 @@
   };
   const ZORA_ASSETS={
     sweatsuit_walk:{frames:8},sweatsuit_jump:{frames:8},sweatsuit_damage:{frames:5},sweatsuit_motor:{frames:2},sweatsuit_to_uniform:{frames:8},
-    uniform_walk:{frames:8},uniform_jump:{frames:8},uniform_damage:{frames:5},uniform_motor:{frames:2},uniform_to_scooter:{frames:8},
+    uniform_walk:{frames:7},uniform_jump:{frames:8},uniform_damage:{frames:5},uniform_motor:{frames:2},uniform_to_scooter:{frames:8},
     scooter_damage:{frames:7},scooter_dash_jump:{frames:12}
   };
   const ZORA_MOTION={
     walk:[0,1,2,3,4,5,6,7],
+    uniformWalk:[1,2,3,4,5],
     scooterRide:[0,1,2,3,4,3,2,1],
     jump:{launch:1,rise:2,high:3,apex:4,fall:5,land:6,stand:7},
     scooterJump:{launch:4,rise:5,high:6,apex:7,fall:8,land:9,stand:10}
@@ -544,7 +545,8 @@
       if(scriptMode==='katakana'){
         const titleZora=getZoraSprite('uniform_walk');
         if(titleZora instanceof HTMLCanvasElement){
-          const frame=Math.floor(now/120)%8;
+          const sequence=ZORA_MOTION.uniformWalk;
+          const frame=sequence[Math.floor(now/120)%sequence.length];
           titleRunnerContext.drawImage(titleZora,frame*256,0,256,256,0,0,140,140);
         }
       }else{
@@ -847,8 +849,8 @@
       frame=(state.tutorialActive||state.starting)?sequence[0]:sequence[Math.floor(state.scroll/22)%sequence.length];
     }else{
       key=`${form}_walk`;frames=ZORA_ASSETS[key].frames;
-      const sequence=ZORA_MOTION.walk;
-      frame=(state.tutorialActive||state.starting)?sequence[0]:sequence[Math.floor(state.scroll/20)%sequence.length];
+      const sequence=form==='uniform'?ZORA_MOTION.uniformWalk:ZORA_MOTION.walk;
+      frame=(state.tutorialActive||state.starting)?0:sequence[Math.floor(state.scroll/20)%sequence.length];
     }
     const sprite=getZoraSprite(key),size=Math.max(52,Math.min(126,W*.32,H*.48)),groundingOffset=key==='sweatsuit_walk'?size*.08:0,drawY=Math.max(2,ground-size+8+state.playerY+transitionY+groundingOffset);
     if(sprite instanceof HTMLCanvasElement){ctx.drawImage(sprite,frame*256,0,256,256,px-size*.5,drawY,size,size)}else drawFallbackCharacter(px,py,p);
