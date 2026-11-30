@@ -369,7 +369,7 @@
     sweatsuitWalk:[1,2,3,4],
     uniformWalk:[1,2,3,4],
     scooterRide:[0,1,2,3,4,3,2,1],
-    jump:{launch:1,rise:2,high:3,apex:4,fall:5,land:6,stand:7},
+    jump:{launch:1,rise:2,high:3,apex:4,fall:5,land:6,stand:6},
     uniformJump:{launch:1,rise:2,high:3,apex:4,fall:5,land:6,stand:6},
     scooterJump:{launch:4,rise:5,high:6,apex:7,fall:8,land:9,stand:10}
   };
@@ -831,7 +831,9 @@
     }else if(anim?.type==='hit'||anim?.type==='defeated'||anim?.type==='fall'){
       form=anim.form==='super'?'scooter':anim.form==='normal'?'uniform':'sweatsuit';
       key=form==='scooter'?'scooter_damage':`${form}_damage`;frames=ZORA_ASSETS[key].frames;
-      frame=anim.type==='defeated'||anim.type==='fall'?frames-1:Math.min(frames-1,Math.floor(((now-anim.start)/(anim.end-anim.start))*frames));
+      if(anim.type==='defeated'||anim.type==='fall')frame=frames-1;
+      else if(form==='uniform'||form==='sweatsuit')frame=(now-anim.start)/(anim.end-anim.start)<.5?1:0;
+      else frame=Math.min(frames-1,Math.floor(((now-anim.start)/(anim.end-anim.start))*frames));
     }else if(anim?.type==='land'){
       const motion=form==='scooter'?ZORA_MOTION.scooterJump:form==='uniform'?ZORA_MOTION.uniformJump:ZORA_MOTION.jump;
       key=form==='scooter'?'scooter_dash_jump':`${form}_jump`;frames=ZORA_ASSETS[key].frames;
