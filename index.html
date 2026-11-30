@@ -107,7 +107,7 @@
           <button id="twoPlayerBtn" class="mode-choice" type="button">2 PLAYERS</button>
           <button id="playerHelpBtn" class="setting-help-button" type="button" aria-expanded="false" aria-controls="playerHelp">?</button>
         </div>
-        <div id="playerHelp" class="setting-help" role="note">In 2-player mode, the team succeeds when either player is correct.</div>
+        <div id="playerHelp" class="setting-help" role="note">LOCAL CO-OP: Two players share this device. P1 uses the left button or Space; P2 uses the right button or Enter. If either player is correct, the team is safe. Online play is not included.</div>
       </div>
       <div class="handedness-wrap">
         <div class="handedness" role="group" aria-label="Control side">
@@ -248,11 +248,11 @@
   };
   const jumpCancelUi={en:'CANCEL JUMP',ja:'ジャンプ取消',es:'CANCELAR SALTO',zh:'取消跳跃',ko:'점프 취소'};
   const coopUi={
-    en:{help:'In 2-player mode, the team succeeds when either player is correct.',tutorial:'P1 and P2 answer with separate JUMP buttons. If either player is correct, the team is safe.',summary:(p1,p2,total)=>`CO-OP・P1 ${p1}/${total}・P2 ${p2}/${total}`},
-    ja:{help:'2人用では、どちらか1人が正解していればチーム正解になります。',tutorial:'P1とP2が別々のジャンプボタンで答えます。どちらか1人が正解ならダメージを受けません。',summary:(p1,p2,total)=>`協力結果・P1 ${p1}/${total}・P2 ${p2}/${total}`},
-    es:{help:'En el modo de 2 jugadores, el equipo acierta si uno de los dos responde bien.',tutorial:'P1 y P2 responden con botones separados. Si uno acierta, el equipo está a salvo.',summary:(p1,p2,total)=>`COOPERATIVO・P1 ${p1}/${total}・P2 ${p2}/${total}`},
-    zh:{help:'双人模式中，只要一人答对，团队就算正确。',tutorial:'P1和P2分别使用跳跃按钮作答。只要一人正确，团队就不会受伤。',summary:(p1,p2,total)=>`合作结果・P1 ${p1}/${total}・P2 ${p2}/${total}`},
-    ko:{help:'2인 모드에서는 한 명이라도 맞히면 팀 정답입니다.',tutorial:'P1과 P2가 각자의 점프 버튼으로 답합니다. 한 명이라도 맞히면 피해를 받지 않습니다.',summary:(p1,p2,total)=>`협동 결과・P1 ${p1}/${total}・P2 ${p2}/${total}`}
+    en:{help:'LOCAL CO-OP: Two players share this device. P1 uses the left button or Space; P2 uses the right button or Enter. If either player is correct, the team is safe. Online play is not included.',tutorial:'P1 and P2 answer with separate JUMP buttons. If either player is correct, the team is safe.',summary:(p1,p2,total)=>`CO-OP・P1 ${p1}/${total}・P2 ${p2}/${total}`},
+    ja:{help:'ローカル協力モードです。2人が同じスマホ・PCを一緒に使います。P1は左ボタン／Space、P2は右ボタン／Enterで回答します。どちらか1人が正解ならセーフです。離れた端末同士のオンラインプレイには未対応です。',tutorial:'P1とP2が別々のジャンプボタンで答えます。どちらか1人が正解ならダメージを受けません。',summary:(p1,p2,total)=>`協力結果・P1 ${p1}/${total}・P2 ${p2}/${total}`},
+    es:{help:'COOPERATIVO LOCAL: Dos jugadores comparten el mismo dispositivo. P1 usa el botón izquierdo o Espacio; P2, el derecho o Enter. Si uno acierta, el equipo está a salvo. No incluye juego en línea.',tutorial:'P1 y P2 responden con botones separados. Si uno acierta, el equipo está a salvo.',summary:(p1,p2,total)=>`COOPERATIVO・P1 ${p1}/${total}・P2 ${p2}/${total}`},
+    zh:{help:'本地合作模式：两人共用同一台手机或电脑。P1使用左侧按钮或空格键，P2使用右侧按钮或Enter键。只要一人答对，团队就安全。目前不支持远程在线联机。',tutorial:'P1和P2分别使用跳跃按钮作答。只要一人正确，团队就不会受伤。',summary:(p1,p2,total)=>`合作结果・P1 ${p1}/${total}・P2 ${p2}/${total}`},
+    ko:{help:'로컬 협동 모드입니다. 두 사람이 같은 휴대폰이나 PC를 함께 사용합니다. P1은 왼쪽 버튼/Space, P2는 오른쪽 버튼/Enter로 답합니다. 한 명이라도 맞히면 안전합니다. 원격 온라인 플레이는 지원하지 않습니다.',tutorial:'P1과 P2가 각자의 점프 버튼으로 답합니다. 한 명이라도 맞히면 피해를 받지 않습니다.',summary:(p1,p2,total)=>`협동 결과・P1 ${p1}/${total}・P2 ${p2}/${total}`}
   };
   const reviewStatusUi={en:{correct:'CORRECT',wrong:'WRONG'},ja:{correct:'正解',wrong:'間違い'},es:{correct:'CORRECTO',wrong:'INCORRECTO'},zh:{correct:'正确',wrong:'错误'},ko:{correct:'정답',wrong:'오답'}};
   const zoraResultMessages={en:['KEEP LISTENING AND RUN AGAIN!','ZORA POWERS UP!','AN AMAZING ZORA RUN!'],ja:['一音ずつ覚えて、また進もう！','ゾラがパワーアップしました！','ゾラのすばらしい走りでした！'],es:['¡ESCUCHA Y VUELVE A CORRER!','¡ZORA AUMENTA SU PODER!','¡UNA GRAN CARRERA DE ZORA!'],zh:['继续听音，再试一次！','佐拉升级了！','佐拉完成了精彩的奔跑！'],ko:['한 음씩 익히고 다시 달려요!','조라가 파워 업 했어요!','조라의 멋진 질주였어요!']};
