@@ -370,6 +370,7 @@
     uniformWalk:[1,2,3,4],
     scooterRide:[0,1,2,3,4,3,2,1],
     jump:{launch:1,rise:2,high:3,apex:4,fall:5,land:6,stand:7},
+    uniformJump:{launch:1,rise:2,high:3,apex:4,fall:5,land:6,stand:6},
     scooterJump:{launch:4,rise:5,high:6,apex:7,fall:8,land:9,stand:10}
   };
   const zoraSprites={};
@@ -832,11 +833,11 @@
       key=form==='scooter'?'scooter_damage':`${form}_damage`;frames=ZORA_ASSETS[key].frames;
       frame=anim.type==='defeated'||anim.type==='fall'?frames-1:Math.min(frames-1,Math.floor(((now-anim.start)/(anim.end-anim.start))*frames));
     }else if(anim?.type==='land'){
-      const motion=form==='scooter'?ZORA_MOTION.scooterJump:ZORA_MOTION.jump;
+      const motion=form==='scooter'?ZORA_MOTION.scooterJump:form==='uniform'?ZORA_MOTION.uniformJump:ZORA_MOTION.jump;
       key=form==='scooter'?'scooter_dash_jump':`${form}_jump`;frames=ZORA_ASSETS[key].frames;
       frame=(now-anim.start)/(anim.end-anim.start)<.58?motion.land:motion.stand;
     }else if(state.playerY<-3){
-      const motion=form==='scooter'?ZORA_MOTION.scooterJump:ZORA_MOTION.jump;
+      const motion=form==='scooter'?ZORA_MOTION.scooterJump:form==='uniform'?ZORA_MOTION.uniformJump:ZORA_MOTION.jump;
       key=form==='scooter'?'scooter_dash_jump':`${form}_jump`;frames=ZORA_ASSETS[key].frames;
       if(state.playerV<0&&state.playerY>-34)frame=motion.launch;
       else if(state.playerV<-300)frame=motion.rise;
