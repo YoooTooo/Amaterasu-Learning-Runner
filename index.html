@@ -294,10 +294,16 @@
     basic:['a','i','u','e','o','ka','ki','ku','ke','ko','sa','shi','su','se','so','ta','chi','tsu','te','to','na','ni','nu','ne','no','ha','hi','fu','he','ho','ma','mi','mu','me','mo','ya','yu','yo','ra','ri','ru','re','ro','wa','wo','n'],
     extended:['ga','gi','gu','ge','go','za','ji','zu','ze','zo','da','di','du','de','do','ba','bi','bu','be','bo','pa','pi','pu','pe','po','kya','kyu','kyo','sha','shu','sho','cha','chu','cho','nya','nyu','nyo','hya','hyu','hyo','mya','myu','myo','rya','ryu','ryo','gya','gyu','gyo','ja','ju','jo','bya','byu','byo','pya','pyu','pyo']
   };
-  const KANA_AUDIO_PATHS=new Map();
-  Object.entries(HIRAGANA_AUDIO_ROMAJI).forEach(([set,names])=>{
-    ['hiragana','katakana'].forEach(script=>KANA_SETS[script][set].forEach((kana,index)=>KANA_AUDIO_PATHS.set(kana,`asset/audio/kana/amaterasu/${set}/${names[index]}.mp3`)));
+  const KANA_AUDIO_VERSION='20261130-1';
+  const KANA_AUDIO_PATHS={hiragana:{basic:new Map(),extended:new Map()},katakana:{basic:new Map(),extended:new Map()}};
+  Object.entries(HIRAGANA_AUDIO_ROMAJI).forEach(([course,names])=>{
+    ['hiragana','katakana'].forEach(script=>{
+      const kanaSet=KANA_SETS[script][course];
+      if(kanaSet.length!==names.length)throw new Error(`Kana/audio count mismatch: ${script}/${course}`);
+      kanaSet.forEach((kana,index)=>KANA_AUDIO_PATHS[script][course].set(kana,`asset/audio/kana/amaterasu/${course}/${names[index]}.mp3?v=${KANA_AUDIO_VERSION}`));
+    });
   });
+  function kanaAudioPath(kana,script=scriptMode,course=courseMode){return KANA_AUDIO_PATHS[script]?.[course]?.get(kana)||null}
   function activeKanaSet(){return KANA_SETS[scriptMode][courseMode]}
   applyLearningMode();
   const stages = [
@@ -593,9 +599,9 @@
     u.onend=u.onerror=()=>{if(token===speechPlaybackToken){state.voiceSpeaking=false;duckMusic(false)}};
     speechSynthesis.speak(u);
   }
-  function speak(kana,repeat=true){
+  function speak(kana,repeat=true,path=kanaAudioPath(kana)){
     if(state.muted)return;
-    cancelSpeech();const token=speechPlaybackToken,path=KANA_AUDIO_PATHS.get(kana);
+    cancelSpeech();const token=speechPlaybackToken;
     if(!path){speakWithBrowser(kana,repeat,token);return}
     const audio=new Audio(path);activeKanaAudio=audio;audio.preload='auto';audio.volume=1;
     let playsLeft=repeat?2:1,fallbackStarted=false;
@@ -646,8 +652,8 @@
     if(nextStage&&nextStage.at-state.distance<=STAGE_QUESTION_GUARD_DISTANCE){state.distance=nextStage.at-.01;beginStageTransition(currentStage+1);return}
     state.token++;const token=state.token,audio=nextKana(),match=nextMatch(),shown=match?audio:balancedDifferentKana(audio);
     state.shownCounts.set(shown,(state.shownCounts.get(shown)||0)+1);
-    state.question={audio,shown,match};state.practiced.set(audio,(state.practiced.get(audio)||0)+1);state.accepting=true;state.phase='question';state.phaseT=0;state.obstacle=null;
-    setReady(false);ui.jump.disabled=false;ui.replay.disabled=false;ui.kana.textContent=shown;ui.count.textContent='';setStatus(tr().listen);speak(audio);playTimerSound();startQuestionTimer(3000);
+    state.question={audio,shown,match,audioPath:kanaAudioPath(audio)};state.practiced.set(audio,(state.practiced.get(audio)||0)+1);state.accepting=true;state.phase='question';state.phaseT=0;state.obstacle=null;
+    setReady(false);ui.jump.disabled=false;ui.replay.disabled=false;ui.kana.textContent=shown;ui.count.textContent='';setStatus(tr().listen);speak(audio,true,state.question.audioPath);playTimerSound();startQuestionTimer(3000);
     later(()=>{if(!state.running||state.paused||token!==state.token)return;stopTimerSound();stopQuestionTimer();state.accepting=false;ui.jump.disabled=true;ui.replay.disabled=true;resolve(token)},3000);
   }
   function beginStartCountdown(){
@@ -943,7 +949,7 @@
   [['languageHelpBtn','languageHelp'],['scriptHelpBtn','scriptHelp'],['courseHelpBtn','courseHelp'],['handHelpBtn','handHelp']].forEach(([button,panel])=>$(button).addEventListener('click',()=>toggleSettingHelp(button,panel)));
   $('tutorialBack').addEventListener('click',previousTutorialStep);$('tutorialNext').addEventListener('click',nextTutorialStep);
   ui.pause.addEventListener('click',openPause);$('resumeBtn').addEventListener('click',resumeRun);$('pauseTutorialBtn').addEventListener('click',()=>openTutorial(true));$('pauseTitleBtn').addEventListener('click',returnToTitle);$('giveUpBtn').addEventListener('click',giveUp);
-  $('startBtn').addEventListener('click',startRun);$('retryBtn').addEventListener('click',startRun);$('titleBtn').addEventListener('click',showTitle);ui.jump.addEventListener('click',toggleReady);ui.canvas.addEventListener('pointerdown',toggleReady);ui.replay.addEventListener('click',()=>state.question&&state.accepting&&speak(state.question.audio));ui.mute.addEventListener('click',()=>{state.musicMuted=!state.musicMuted;ui.mute.textContent=state.musicMuted?'🔇':'🔊';ui.mute.setAttribute('aria-label',state.musicMuted?'BGM ON':'BGM OFF');if(state.musicMuted){if(activeMusic)activeMusic.pause()}else if(!state.paused){if(state.running)syncStageMusic(stageIndex());else if(ui.title.classList.contains('active'))showTitle()}});window.addEventListener('keydown',e=>{if(['Space','ArrowUp'].includes(e.code)){e.preventDefault();toggleReady()}});document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelSpeech();correctAudio.forEach(audio=>audio?.pause());damageAudio.pause();stopTimerSound();if(activeMusic)activeMusic.pause();stopHorrorSounds()}else if(!state.musicMuted&&!state.paused){if(state.running)syncStageMusic(stageIndex());else if(ui.title.classList.contains('active'))showTitle()}});
+  $('startBtn').addEventListener('click',startRun);$('retryBtn').addEventListener('click',startRun);$('titleBtn').addEventListener('click',showTitle);ui.jump.addEventListener('click',toggleReady);ui.canvas.addEventListener('pointerdown',toggleReady);ui.replay.addEventListener('click',()=>state.question&&state.accepting&&speak(state.question.audio,true,state.question.audioPath));ui.mute.addEventListener('click',()=>{state.musicMuted=!state.musicMuted;ui.mute.textContent=state.musicMuted?'🔇':'🔊';ui.mute.setAttribute('aria-label',state.musicMuted?'BGM ON':'BGM OFF');if(state.musicMuted){if(activeMusic)activeMusic.pause()}else if(!state.paused){if(state.running)syncStageMusic(stageIndex());else if(ui.title.classList.contains('active'))showTitle()}});window.addEventListener('keydown',e=>{if(['Space','ArrowUp'].includes(e.code)){e.preventDefault();toggleReady()}});document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelSpeech();correctAudio.forEach(audio=>audio?.pause());damageAudio.pause();stopTimerSound();if(activeMusic)activeMusic.pause();stopHorrorSounds()}else if(!state.musicMuted&&!state.paused){if(state.running)syncStageMusic(stageIndex());else if(ui.title.classList.contains('active'))showTitle()}});
   function unlockTitleMusic(){
     if(!ui.title.classList.contains('active')||state.musicMuted)return;
     const audio=getTitleMusic();
