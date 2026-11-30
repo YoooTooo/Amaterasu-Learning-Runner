@@ -294,8 +294,10 @@
     basic:['a','i','u','e','o','ka','ki','ku','ke','ko','sa','shi','su','se','so','ta','chi','tsu','te','to','na','ni','nu','ne','no','ha','hi','fu','he','ho','ma','mi','mu','me','mo','ya','yu','yo','ra','ri','ru','re','ro','wa','wo','n'],
     extended:['ga','gi','gu','ge','go','za','ji','zu','ze','zo','da','di','du','de','do','ba','bi','bu','be','bo','pa','pi','pu','pe','po','kya','kyu','kyo','sha','shu','sho','cha','chu','cho','nya','nyu','nyo','hya','hyu','hyo','mya','myu','myo','rya','ryu','ryo','gya','gyu','gyo','ja','ju','jo','bya','byu','byo','pya','pyu','pyo']
   };
-  const HIRAGANA_AUDIO_PATHS=new Map();
-  Object.entries(HIRAGANA_AUDIO_ROMAJI).forEach(([set,names])=>KANA_SETS.hiragana[set].forEach((kana,index)=>HIRAGANA_AUDIO_PATHS.set(kana,`asset/audio/kana/amaterasu/${set}/${names[index]}.mp3`)));
+  const KANA_AUDIO_PATHS=new Map();
+  Object.entries(HIRAGANA_AUDIO_ROMAJI).forEach(([set,names])=>{
+    ['hiragana','katakana'].forEach(script=>KANA_SETS[script][set].forEach((kana,index)=>KANA_AUDIO_PATHS.set(kana,`asset/audio/kana/amaterasu/${set}/${names[index]}.mp3`)));
+  });
   function activeKanaSet(){return KANA_SETS[scriptMode][courseMode]}
   applyLearningMode();
   const stages = [
@@ -593,7 +595,7 @@
   }
   function speak(kana,repeat=true){
     if(state.muted)return;
-    cancelSpeech();const token=speechPlaybackToken,path=scriptMode==='hiragana'?HIRAGANA_AUDIO_PATHS.get(kana):null;
+    cancelSpeech();const token=speechPlaybackToken,path=KANA_AUDIO_PATHS.get(kana);
     if(!path){speakWithBrowser(kana,repeat,token);return}
     const audio=new Audio(path);activeKanaAudio=audio;audio.preload='auto';audio.volume=1;
     let playsLeft=repeat?2:1,fallbackStarted=false;
@@ -842,7 +844,7 @@
       const sequence=ZORA_MOTION.walk;
       frame=(state.tutorialActive||state.starting)?sequence[0]:sequence[Math.floor(state.scroll/20)%sequence.length];
     }
-    const sprite=getZoraSprite(key),size=Math.max(52,Math.min(126,W*.32,H*.48)),drawY=Math.max(2,ground-size+8+state.playerY+transitionY);
+    const sprite=getZoraSprite(key),size=Math.max(52,Math.min(126,W*.32,H*.48)),groundingOffset=key==='sweatsuit_walk'?size*.08:0,drawY=Math.max(2,ground-size+8+state.playerY+transitionY+groundingOffset);
     if(sprite instanceof HTMLCanvasElement){ctx.drawImage(sprite,frame*256,0,256,256,px-size*.5,drawY,size,size)}else drawFallbackCharacter(px,py,p);
   }
   function drawWorld(dt){const si=stageIndex(),s=stages[si],p=power(),ground=H*.84;ctx.save();if(state.shake>0){ctx.translate((Math.random()-.5)*state.shake,(Math.random()-.5)*state.shake);if(dt>0)state.shake*=.88}const hasBackground=drawStageBackground(si);if(!hasBackground){drawSky(s);mountains(s.ground,ground,90,170,state.scroll*.13);mountains(s.accent,ground+12,58,115,state.scroll*.28)}
