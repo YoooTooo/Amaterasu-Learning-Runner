@@ -113,7 +113,7 @@ scooter_dash_jump.png      12 frames
 
 Zora does not follow the Amaterasu 14-frame single-strip contract. Implement a separate animation descriptor/renderer instead of forcing these files into `CHARACTER_FRAMES`.
 
-Zora images load lazily through a dedicated animation map. Do not force them into the Amaterasu 14-frame contract. The title runner always displays uniform Zora.
+Zora images load lazily through a dedicated animation map. Do not force them into the Amaterasu 14-frame contract. The title runner displays normal Amaterasu in Hiragana mode and uniform Zora in Katakana mode.
 
 ## Brand and sharing
 

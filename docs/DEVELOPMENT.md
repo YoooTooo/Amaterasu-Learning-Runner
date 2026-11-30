@@ -153,7 +153,7 @@ The title screen provides Hiragana/Katakana and Basic/Extended selectors:
 - Zora progresses from sweatsuit to uniform to scooter according to combo/power state.
 - Results, tutorial wording, replay, balancing, and speech must follow the selected script mode.
 
-Basic contains the 46 standard kana. Extended contains 58 voiced, semi-voiced, and contracted sounds. The title runner uses uniform Zora.
+Basic contains the 46 standard kana. Extended contains 58 voiced, semi-voiced, and contracted sounds. The title runner uses normal Amaterasu for Hiragana and uniform Zora for Katakana.
 
 ## Sharing and brand links
 

@@ -507,10 +507,21 @@
   const titleRunnerContext=$('titleRunnerCanvas').getContext('2d');
   function animateTitleRunner(now){
     titleRunnerContext.clearRect(0,0,140,140);
-    const titleZora=getZoraSprite('uniform_walk');
-    if(ui.title.classList.contains('active')&&titleZora instanceof HTMLCanvasElement){
-      const frame=Math.floor(now/120)%8;
-      titleRunnerContext.drawImage(titleZora,frame*256,0,256,256,0,0,140,140);
+    if(ui.title.classList.contains('active')){
+      if(scriptMode==='katakana'){
+        const titleZora=getZoraSprite('uniform_walk');
+        if(titleZora instanceof HTMLCanvasElement){
+          const frame=Math.floor(now/120)%8;
+          titleRunnerContext.drawImage(titleZora,frame*256,0,256,256,0,0,140,140);
+        }
+      }else{
+        const titleAmaterasu=characterSprites.normal;
+        if(titleAmaterasu instanceof HTMLCanvasElement){
+          const walkFrames=CHARACTER_FRAMES.walk;
+          const frame=walkFrames[Math.floor(now/120)%walkFrames.length];
+          titleRunnerContext.drawImage(titleAmaterasu,frame*256,0,256,256,0,0,140,140);
+        }
+      }
     }
     requestAnimationFrame(animateTitleRunner);
   }
