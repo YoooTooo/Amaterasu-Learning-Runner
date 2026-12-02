@@ -1,0 +1,13 @@
+{
+  "name": "@kami-nihongo/runner-multiplayer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@kami-nihongo/multiplayer": "0.1.0"
+  }
+}

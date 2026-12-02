@@ -64,7 +64,8 @@
     .language-panel{position:absolute;z-index:3;top:max(14px,env(safe-area-inset-top));left:12px;right:12px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:460px;margin:auto}.language-choice{height:38px;padding:0 3px;border:2px solid #fff4cd;border-radius:0;background:#171526;color:#c7bdd4;box-shadow:3px 3px 0 #080711;font-size:12px;cursor:pointer}.language-choice.active{background:#ffc94a;color:#241a35;border-color:#fff}.language-choice:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #080711}
     .title .title-card{max-width:370px;padding:24px 20px 20px}.title-rule{min-height:38px;margin:9px 0 14px;color:#fff4cd;font-size:15px;line-height:1.4}
     .question-layout{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}.kana-panel{position:relative;display:grid;place-items:center;min-height:108px;border:4px solid #fff4cd;background:#171526;box-shadow:5px 5px 0 #090711}.question-timer{position:absolute;top:7px;left:8px;right:8px;height:11px;overflow:hidden;border:2px solid #fff4cd;background:#403751}.question-timer-fill{width:0;height:100%;background:linear-gradient(90deg,#54d18b,#ffc94a)}.kana-panel .replay{position:absolute;right:7px;bottom:7px}.question-layout .jump{justify-self:center;width:108px;height:108px;min-height:0;margin:0;border-radius:50%;font-size:13px;line-height:1.25}
-    .jump-secondary{display:none}.jump{white-space:pre-line}.two-player .question-layout{grid-template-columns:1fr 1.12fr 1fr;gap:7px}.two-player .question-layout #jumpBtn{order:1}.two-player .question-layout .kana-panel{order:2}.two-player .question-layout #jumpBtn2{display:block;order:3}.two-player .question-layout .jump{width:92px;height:92px;font-size:11px}.two-player .handedness-wrap,.two-player .pause-hand-label,.two-player .pause-handedness{display:none}.coop-result{display:none;margin:6px 0 12px;color:#ffc94a;font-size:12px;line-height:1.5}.coop-result.active{display:block}
+    .jump-secondary{display:none!important}.jump{white-space:pre-line}.two-player .question-layout{grid-template-columns:1.2fr 1fr;gap:10px}.two-player .question-layout .kana-panel{order:1}.two-player .question-layout #jumpBtn{order:2}.two-player .question-layout .jump{width:100px;height:100px;font-size:12px}.two-player .handedness-wrap,.two-player .pause-hand-label,.two-player .pause-handedness{display:none}.coop-result{display:none;margin:6px 0 12px;color:#ffc94a;font-size:12px;line-height:1.5}.coop-result.active{display:block}
+    .multiplayer-lobby{position:absolute;inset:0;z-index:20;display:none;place-items:center;padding:18px;background:rgba(8,7,18,.72);box-sizing:border-box}.multiplayer-lobby.active{display:grid}.multiplayer-panel{width:min(420px,100%);padding:20px;background:rgba(28,24,48,.96);border:4px solid #ffc94a;box-shadow:8px 8px #0b0913;text-align:center}.multiplayer-panel h2{margin:0 0 8px;font-size:17px}.multiplayer-panel p{font-size:11px;line-height:1.6}.room-code{min-height:35px;margin:10px 0;color:#ffc94a;font:900 28px 'Courier New',monospace;letter-spacing:5px}.room-entry{display:flex;gap:8px;margin:10px 0}.room-entry input{min-width:0;flex:1;padding:10px;border:3px solid #fff;background:#100e1c;color:#fff;font:900 18px 'Courier New',monospace;text-transform:uppercase;letter-spacing:3px}.room-entry button,.multiplayer-actions button{font-size:10px}.multiplayer-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.connection-role{position:absolute;left:8px;bottom:8px;z-index:6;padding:5px 8px;background:#171526cc;border:2px solid #ffc94a;color:#fff;font:900 9px 'Courier New',monospace}.connection-role:empty{display:none}
     .tutorial{position:absolute;inset:0;z-index:90;display:none;padding:18px;background:rgba(10,8,18,.76);pointer-events:none}.tutorial.active{display:block}.tutorial-panel{position:absolute;z-index:96;top:18%;left:50%;width:calc(100% - 36px);max-width:390px;transform:translateX(-50%);padding:16px;border:4px solid #fff4cd;background:#171526;box-shadow:8px 8px 0 #080711;color:#fff;text-align:center;pointer-events:auto}.tutorial-panel.point-up{top:auto;bottom:145px}.tutorial-panel::after{content:"";position:absolute;left:50%;bottom:-18px;width:24px;height:24px;transform:translateX(-50%) rotate(45deg);border-right:4px solid #fff4cd;border-bottom:4px solid #fff4cd;background:#171526}.tutorial-panel.point-up::after{top:-18px;bottom:auto;border:0;border-left:4px solid #fff4cd;border-top:4px solid #fff4cd}.tutorial-panel h2{margin:7px 0 9px;color:#ffc94a;font-size:20px}.tutorial-panel p{min-height:48px;margin:0 0 12px;font-size:14px;line-height:1.55}.tutorial-languages{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.tutorial-language{height:30px;padding:0 2px;border:2px solid #5c4b71;background:#27203a;color:#c7bdd4;font-size:11px;cursor:pointer}.tutorial-language.active{border-color:#fff4cd;background:#ffc94a;color:#241a35}.tutorial-progress{margin-top:8px;color:#aaa0bd;font-size:11px}.tutorial-actions{display:grid;grid-template-columns:1fr 2fr;gap:8px}.tutorial-actions button{min-height:44px}.tutorial-actions .secondary{margin-top:0}.tutorial-focus{position:relative!important;z-index:94!important;box-shadow:0 0 0 5px #ffc94a,0 0 0 10px rgba(255,244,205,.75),0 0 28px #ffc94a!important}.tutorial-focus.pause-button{position:absolute!important}
     .handedness-wrap{position:relative;margin:0 0 13px}.handedness{display:grid;grid-template-columns:1fr 1fr 32px;gap:6px;margin:0 auto;max-width:310px}.hand-choice,.setting-help-button{min-height:34px;border:2px solid #5c4b71;background:#27203a;color:#c7bdd4;box-shadow:2px 2px 0 #080711;font-size:12px;font-weight:900;cursor:pointer}.hand-choice.active{border-color:#fff4cd;background:#ffc94a;color:#241a35}.setting-help-button{border-color:#fff4cd;color:#fff4cd;font-size:17px}.setting-help{display:none;margin:7px auto 2px;max-width:310px;padding:9px 10px;border:2px solid #fff4cd;background:#27203a;color:#fff;font-size:11px;line-height:1.45}.setting-help.active{display:block}.language-help{position:absolute;z-index:4;top:60px;left:12px;right:12px;max-width:440px;margin:auto}.left-handed .question-layout .jump{order:1}.left-handed .question-layout .kana-panel{order:2}
     .mode-panel{display:grid;gap:6px;margin:8px auto 10px;max-width:310px}.mode-row{display:grid;grid-template-columns:1fr 1fr 32px;gap:6px}.mode-choice{min-height:34px;border:2px solid #5c4b71;background:#27203a;color:#c7bdd4;box-shadow:2px 2px 0 #080711;font-size:11px;font-weight:900;cursor:pointer}.mode-choice.active{border-color:#fff4cd;background:#ffc94a;color:#241a35}.brand-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.brand-link{display:grid;place-items:center;min-height:34px;border:2px solid #5c4b71;background:#27203a;color:#fff4cd;text-decoration:none;font-size:10px;box-shadow:2px 2px 0 #080711}.brand-wordmark{display:block;margin:9px auto 0;color:#ffc94a;text-decoration:none;font-size:10px;letter-spacing:.15em}.result-brand-actions{margin:10px 0}.title .title-card h1{font-size:clamp(22px,6.7vw,34px)}
@@ -121,6 +122,16 @@
       <div class="brand-actions"><button id="shareBtn" class="brand-link" type="button">SHARE</button><a class="brand-link" href="https://kamixnihongo.com/" target="_blank" rel="noopener">WEBSITE</a></div>
       <a class="brand-wordmark" href="https://kamixnihongo.com/" target="_blank" rel="noopener">KAMIXNIHONGO.COM</a>
     </div>
+    <div id="multiplayerLobby" class="multiplayer-lobby" role="dialog" aria-modal="true" aria-labelledby="multiplayerTitle">
+      <div class="multiplayer-panel">
+        <h2 id="multiplayerTitle">2-PLAYER ONLINE CO-OP</h2>
+        <p id="multiplayerIntro">Create a room on one device. Enter its code on the other device.</p>
+        <div id="roomCodeDisplay" class="room-code">--------</div>
+        <p id="multiplayerStatus">Choose CREATE or enter a room code.</p>
+        <div class="room-entry"><input id="roomCodeInput" maxlength="8" inputmode="text" autocomplete="off" aria-label="Room code" placeholder="ROOM CODE"><button id="joinRoomBtn" class="secondary" type="button">JOIN</button></div>
+        <div class="multiplayer-actions"><button id="createRoomBtn" class="primary" type="button">CREATE ROOM</button><button id="closeLobbyBtn" class="secondary" type="button">BACK</button></div>
+      </div>
+    </div>
   </section>
 
   <section id="gameScreen" class="screen game">
@@ -139,6 +150,7 @@
       <div id="status" class="status">LISTEN…</div>
       <div id="count" class="count">—</div>
       <div id="flash" class="flash"></div>
+      <div id="connectionRole" class="connection-role"></div>
     </div>
     <div class="question">
       <div class="question-layout">
@@ -203,6 +215,8 @@
   </section>
 </main>
 
+<script>window.KAMI_SIGNALING_URL='https://kami-nihongo-signaling.kamixnihongo.workers.dev';</script>
+<script src="asset/js/kami-multiplayer.js"></script>
 <script>
 (() => {
   'use strict';
@@ -248,11 +262,18 @@
   };
   const jumpCancelUi={en:'CANCEL JUMP',ja:'ジャンプ取消',es:'CANCELAR SALTO',zh:'取消跳跃',ko:'점프 취소'};
   const coopUi={
-    en:{help:'LOCAL CO-OP: P1 controls Amaterasu on the upper lane with the left button or Space. P2 controls Zora on the lower lane with the right button or Enter. Both receive the same question, run at the faster speed, and share HP. If either player is correct, HP is safe.',tutorial:'P1 controls Amaterasu and P2 controls Zora in separate lanes. If either player is correct, shared HP is safe.',summary:(p1,p2,total)=>`CO-OP・AMATERASU ${p1}/${total}・ZORA ${p2}/${total}`},
-    ja:{help:'ローカル協力モードです。上レーンのP1はアマテラスを左ボタン／Spaceで、下レーンのP2はゾラを右ボタン／Enterで操作します。同じ問題が出題され、速い方の速度で並走し、HPを共有します。どちらか1人が正解ならHPは減りません。',tutorial:'P1は上レーンのアマテラス、P2は下レーンのゾラを操作します。どちらか1人が正解なら共有HPは減りません。',summary:(p1,p2,total)=>`協力結果・アマテラス ${p1}/${total}・ゾラ ${p2}/${total}`},
-    es:{help:'COOPERATIVO LOCAL: P1 controla a Amaterasu en la pista superior; P2 controla a Zora en la inferior. Reciben la misma pregunta, corren a la velocidad más rápida y comparten HP. Si uno acierta, no pierden HP.',tutorial:'P1 controla a Amaterasu y P2 a Zora en pistas separadas. Si uno acierta, el HP compartido está a salvo.',summary:(p1,p2,total)=>`COOPERATIVO・AMATERASU ${p1}/${total}・ZORA ${p2}/${total}`},
-    zh:{help:'本地合作模式：P1控制上方跑道的天照，P2控制下方跑道的佐拉。两人回答同一道题，以较快速度并跑并共享HP。只要一人答对，就不会扣除HP。',tutorial:'P1控制上方跑道的天照，P2控制下方跑道的佐拉。只要一人答对，共享HP就不会减少。',summary:(p1,p2,total)=>`合作结果・天照 ${p1}/${total}・佐拉 ${p2}/${total}`},
-    ko:{help:'로컬 협동 모드입니다. P1은 위 레인의 아마테라스, P2는 아래 레인의 조라를 조작합니다. 같은 문제를 받고 더 빠른 속도로 함께 달리며 HP를 공유합니다. 한 명이라도 맞히면 HP가 줄지 않습니다.',tutorial:'P1은 아마테라스, P2는 조라를 서로 다른 레인에서 조작합니다. 한 명이라도 맞히면 공유 HP가 안전합니다.',summary:(p1,p2,total)=>`협동 결과・아마테라스 ${p1}/${total}・조라 ${p2}/${total}`}
+    en:{help:'ONLINE CO-OP FOR 2 DEVICES: create a room and enter its code on a friend’s device. Each player has one JUMP button. Both characters appear on both screens, share HP, and receive the same question. If either player is correct, HP is safe.',tutorial:'You control one runner from this device. Your friend controls the other runner. If either player is correct, shared HP is safe.',summary:(p1,p2,total)=>`CO-OP・AMATERASU ${p1}/${total}・ZORA ${p2}/${total}`},
+    ja:{help:'2台の端末で遊ぶオンライン協力モードです。片方で部屋を作り、もう片方でコードを入力します。各端末のジャンプボタンは1つです。両画面にアマテラスとゾラが表示され、同じ問題とHPを共有します。どちらか1人が正解ならHPは減りません。',tutorial:'この端末では片方のキャラクターを操作し、もう片方は友達が操作します。どちらか1人が正解なら共有HPは減りません。',summary:(p1,p2,total)=>`協力結果・アマテラス ${p1}/${total}・ゾラ ${p2}/${total}`},
+    es:{help:'COOPERATIVO ONLINE PARA 2 DISPOSITIVOS: crea una sala e introduce el código en el dispositivo de tu amigo. Cada jugador tiene un botón de salto. Ambos comparten pregunta y HP.',tutorial:'Controlas a un personaje y tu amigo al otro. Si uno acierta, el HP compartido está a salvo.',summary:(p1,p2,total)=>`COOPERATIVO・AMATERASU ${p1}/${total}・ZORA ${p2}/${total}`},
+    zh:{help:'双设备在线合作模式：一台设备创建房间，另一台输入房间码。每台设备只有一个跳跃按钮。两边都会显示天照和佐拉，并共享题目与HP。',tutorial:'你控制一个角色，朋友控制另一个。只要一人答对，共享HP就不会减少。',summary:(p1,p2,total)=>`合作结果・天照 ${p1}/${total}・佐拉 ${p2}/${total}`},
+    ko:{help:'두 기기 온라인 협동 모드입니다. 한 기기에서 방을 만들고 친구 기기에 코드를 입력합니다. 각 기기에는 점프 버튼이 하나만 표시되며 문제와 HP를 공유합니다.',tutorial:'이 기기에서는 한 캐릭터를, 친구는 다른 캐릭터를 조작합니다. 한 명이라도 맞히면 공유 HP가 안전합니다.',summary:(p1,p2,total)=>`협동 결과・아마테라스 ${p1}/${total}・조라 ${p2}/${total}`}
+  };
+  const multiplayerUi={
+    en:{title:'2-PLAYER ONLINE CO-OP',intro:'Create a room on one device. Enter its code on the other device.',idle:'Choose CREATE or enter a room code.',create:'CREATE ROOM',join:'JOIN',back:'BACK',creating:'Creating room…',waiting:'Share this code. Waiting for your friend…',joining:'Joining room…',connected:'Connected! Starting the run…',waitHost:'Connected! Waiting for the host…',noServer:'The multiplayer server URL is not configured.',invalid:'Enter the 8-character room code.',p1:'P1・AMATERASU',p2:'P2・ZORA'},
+    ja:{title:'2人オンライン協力',intro:'片方の端末で部屋を作り、もう片方の端末でコードを入力してください。',idle:'「部屋を作る」またはルームコードを入力してください。',create:'部屋を作る',join:'参加',back:'戻る',creating:'部屋を作成中…',waiting:'このコードを友達に伝えてください。参加を待っています…',joining:'部屋に参加中…',connected:'接続しました！ゲームを開始します…',waitHost:'接続しました！ホストの開始を待っています…',noServer:'マルチプレイサーバーURLが設定されていません。',invalid:'8文字のルームコードを入力してください。',p1:'P1・アマテラス',p2:'P2・ゾラ'},
+    es:{title:'COOPERATIVO ONLINE',intro:'Crea una sala en un dispositivo e introduce el código en el otro.',idle:'Crea una sala o introduce un código.',create:'CREAR SALA',join:'UNIRSE',back:'VOLVER',creating:'Creando sala…',waiting:'Comparte este código. Esperando…',joining:'Entrando…',connected:'¡Conectado! Iniciando…',waitHost:'¡Conectado! Esperando al anfitrión…',noServer:'No se configuró el servidor multijugador.',invalid:'Introduce el código de 8 caracteres.',p1:'P1・AMATERASU',p2:'P2・ZORA'},
+    zh:{title:'双人在线合作',intro:'在一台设备创建房间，在另一台输入房间码。',idle:'创建房间或输入房间码。',create:'创建房间',join:'加入',back:'返回',creating:'正在创建房间…',waiting:'请分享此代码，等待朋友加入…',joining:'正在加入…',connected:'连接成功！即将开始…',waitHost:'连接成功！等待房主开始…',noServer:'尚未配置多人服务器地址。',invalid:'请输入8位房间码。',p1:'P1・天照',p2:'P2・佐拉'},
+    ko:{title:'2인 온라인 협동',intro:'한 기기에서 방을 만들고 다른 기기에 코드를 입력하세요.',idle:'방을 만들거나 코드를 입력하세요.',create:'방 만들기',join:'참가',back:'뒤로',creating:'방 만드는 중…',waiting:'이 코드를 공유하세요. 친구를 기다리는 중…',joining:'참가 중…',connected:'연결 완료! 시작합니다…',waitHost:'연결 완료! 호스트를 기다리는 중…',noServer:'멀티플레이 서버 URL이 설정되지 않았습니다.',invalid:'8자리 방 코드를 입력하세요.',p1:'P1・아마테라스',p2:'P2・조라'}
   };
   const reviewStatusUi={en:{correct:'CORRECT',wrong:'WRONG'},ja:{correct:'正解',wrong:'間違い'},es:{correct:'CORRECTO',wrong:'INCORRECTO'},zh:{correct:'正确',wrong:'错误'},ko:{correct:'정답',wrong:'오답'}};
   const zoraResultMessages={en:['KEEP LISTENING AND RUN AGAIN!','ZORA POWERS UP!','AN AMAZING ZORA RUN!'],ja:['一音ずつ覚えて、また進もう！','ゾラがパワーアップしました！','ゾラのすばらしい走りでした！'],es:['¡ESCUCHA Y VUELVE A CORRER!','¡ZORA AUMENTA SU PODER!','¡UNA GRAN CARRERA DE ZORA!'],zh:['继续听音，再试一次！','佐拉升级了！','佐拉完成了精彩的奔跑！'],ko:['한 음씩 익히고 다시 달려요!','조라가 파워 업 했어요!','조라의 멋진 질주였어요!']};
@@ -262,6 +283,7 @@
   let scriptMode='hiragana',courseMode='basic';
   try{scriptMode=localStorage.getItem('amaterasu-script-v1')||'hiragana';courseMode=localStorage.getItem('amaterasu-course-v1')||'basic'}catch(_){}
   let leftHanded=false,playerCount=1;
+  let multiplayerBridge=null,multiplayerRole=null,localPlayer=1,networkGuest=false,lastNetworkSnapshotAt=0;
   try{leftHanded=localStorage.getItem('amaterasu-left-handed-v1')==='yes'}catch(_){}
   try{playerCount=localStorage.getItem('amaterasu-player-count-v1')==='2'?2:1}catch(_){}
   function applyHandedness(value){
@@ -277,7 +299,7 @@
     $('onePlayerBtn').classList.toggle('active',playerCount===1);$('twoPlayerBtn').classList.toggle('active',playerCount===2);
     $('onePlayerBtn').setAttribute('aria-pressed',String(playerCount===1));$('twoPlayerBtn').setAttribute('aria-pressed',String(playerCount===2));
     $('playerHelp').textContent=coopUi[titleLanguage].help;
-    resetReady();ui.jump2.disabled=playerCount!==2||!state.accepting;
+    resetReady();ui.jump2.disabled=true;
     try{localStorage.setItem('amaterasu-player-count-v1',String(playerCount))}catch(_){}
   }
   function applyTitleLanguage(language){
@@ -290,6 +312,8 @@
     ui.title.lang=languageCodes[titleLanguage];
     document.querySelectorAll('.language-choice').forEach(button=>{const active=button.dataset.language===titleLanguage;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});
     document.querySelectorAll('.tutorial-language').forEach(button=>{const active=button.dataset.language===titleLanguage;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});
+    const multi=multiplayerUi[titleLanguage];$('multiplayerTitle').textContent=multi.title;$('multiplayerIntro').textContent=multi.intro;$('createRoomBtn').textContent=multi.create;$('joinRoomBtn').textContent=multi.join;$('closeLobbyBtn').textContent=multi.back;
+    if(!$('multiplayerLobby').classList.contains('busy'))$('multiplayerStatus').textContent=multi.idle;
     if($('tutorial').classList.contains('active'))renderTutorialStep();
     try{localStorage.setItem('amaterasu-language-v2',titleLanguage)}catch(_){}
   }
@@ -486,6 +510,91 @@
   }
   function showTitle(){show('title');const audio=getTitleMusic();audio.preload='auto';audio.load();playMusic('title',audio)}
   function later(fn,ms){const id=setTimeout(fn,ms);timers.push(id);return id} function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+  function signalingUrl(){
+    if(window.KAMI_SIGNALING_URL)return window.KAMI_SIGNALING_URL;
+    if(['localhost','127.0.0.1'].includes(location.hostname))return `${location.protocol}//${location.hostname}:8787`;
+    return '';
+  }
+  function updateLobbyStatus(text,busy=false){$('multiplayerStatus').textContent=text;$('multiplayerLobby').classList.toggle('busy',busy);$('createRoomBtn').disabled=busy;$('joinRoomBtn').disabled=busy}
+  function openMultiplayerLobby(){
+    const text=multiplayerUi[titleLanguage];$('multiplayerLobby').classList.add('active');$('roomCodeDisplay').textContent='--------';$('roomCodeInput').value='';updateLobbyStatus(text.idle,false);$('createRoomBtn').focus();
+  }
+  function closeMultiplayerConnection(){
+    multiplayerBridge?.close();multiplayerBridge=null;multiplayerRole=null;localPlayer=1;networkGuest=false;lastNetworkSnapshotAt=0;$('connectionRole').textContent='';
+  }
+  function closeMultiplayerLobby(){closeMultiplayerConnection();$('multiplayerLobby').classList.remove('active');$('multiplayerLobby').classList.remove('busy')}
+  function makeMultiplayerBridge(){
+    const url=signalingUrl(),text=multiplayerUi[titleLanguage];
+    if(!url||!window.KamiRunnerMultiplayer){updateLobbyStatus(text.noServer,false);return null}
+    closeMultiplayerConnection();const bridge=new window.KamiRunnerMultiplayer(url);multiplayerBridge=bridge;
+    bridge.onMessage(handleNetworkMessage);bridge.addEventListener('close',()=>{if(state.running){setStatus('CONNECTION LOST','bad');state.paused=true}});
+    return bridge;
+  }
+  async function createMultiplayerRoom(){
+    const text=multiplayerUi[titleLanguage],bridge=makeMultiplayerBridge();if(!bridge)return;
+    updateLobbyStatus(text.creating,true);
+    try{
+      const details=await bridge.createRoom(credentials=>{multiplayerRole='host';localPlayer=1;networkGuest=false;$('roomCodeDisplay').textContent=credentials.roomCode;updateLobbyStatus(text.waiting,true)});
+      multiplayerRole=details.role;localPlayer=1;networkGuest=false;$('connectionRole').textContent=text.p1;updateLobbyStatus(text.connected,true);$('multiplayerLobby').classList.remove('active');startRun(false);
+    }catch(error){closeMultiplayerConnection();updateLobbyStatus(error instanceof Error?error.message:String(error),false)}
+  }
+  async function joinMultiplayerRoom(){
+    const text=multiplayerUi[titleLanguage],code=$('roomCodeInput').value.trim().toUpperCase();
+    if(!/^[A-Z2-9]{8}$/.test(code)){updateLobbyStatus(text.invalid,false);return}
+    const bridge=makeMultiplayerBridge();if(!bridge)return;multiplayerRole='guest';localPlayer=2;networkGuest=true;updateLobbyStatus(text.joining,true);
+    try{
+      const details=await bridge.joinRoom(code);multiplayerRole=details.role;localPlayer=2;networkGuest=true;$('roomCodeDisplay').textContent=details.roomCode;$('connectionRole').textContent=text.p2;updateLobbyStatus(text.waitHost,true);
+    }catch(error){closeMultiplayerConnection();updateLobbyStatus(error instanceof Error?error.message:String(error),false)}
+  }
+  function sendNetwork(type,payload){if(multiplayerBridge?.connected&&multiplayerRole==='host')try{multiplayerBridge.send(type,payload)}catch(_){}}
+  function serializeNetworkState(){
+    return {hearts:state.hearts,combo:state.combo,maxCombo:state.maxCombo,score:state.score,distance:state.distance,answered:state.answered,correct:state.correct,player1Correct:state.player1Correct,player2Correct:state.player2Correct,phase:state.phase,phaseT:state.phaseT,stage:state.stage,scroll:state.scroll,playerY:state.playerY,playerV:state.playerV,wasAirborne:state.wasAirborne,playerY2:state.playerY2,playerV2:state.playerV2,wasAirborne2:state.wasAirborne2,jumpReady:state.jumpReady,jumpReady2:state.jumpReady2,accepting:state.accepting,obstacle:state.obstacle?{...state.obstacle}:null};
+  }
+  function sendNetworkSnapshot(now=performance.now(),force=false){
+    if(multiplayerRole!=='host'||!multiplayerBridge?.connected||!state.running||!force&&now-lastNetworkSnapshotAt<100)return;
+    lastNetworkSnapshotAt=now;sendNetwork('snapshot',serializeNetworkState());
+  }
+  function applyNetworkSnapshot(snapshot){
+    if(!networkGuest||!snapshot||typeof snapshot!=='object')return;
+    ['hearts','combo','maxCombo','score','distance','answered','correct','player1Correct','player2Correct','phase','phaseT','stage','scroll','playerY','playerV','playerY2','playerV2'].forEach(key=>{if(snapshot[key]!==undefined)state[key]=snapshot[key]});
+    state.wasAirborne=Boolean(snapshot.wasAirborne);state.wasAirborne2=Boolean(snapshot.wasAirborne2);state.accepting=Boolean(snapshot.accepting);state.jumpReady=Boolean(snapshot.jumpReady);state.jumpReady2=Boolean(snapshot.jumpReady2);state.obstacle=snapshot.obstacle?{...snapshot.obstacle}:null;updateHud();
+  }
+  function handleNetworkMessage(message){
+    const payload=message?.payload;
+    if(message?.type==='game-start'&&multiplayerRole==='guest'){
+      if(payload?.language)applyTitleLanguage(payload.language);if(payload?.script||payload?.course)applyLearningMode(payload.script,payload.course);$('multiplayerLobby').classList.remove('active');startRun(true);
+    }else if(message?.type==='input-ready'&&multiplayerRole==='host'){
+      if(state.accepting&&payload?.token===state.token){setReady(Boolean(payload?.ready),2);sendNetworkSnapshot(performance.now(),true)}
+    }else if(message?.type==='question'&&networkGuest){
+      applyRemoteQuestion(payload);
+    }else if(message?.type==='resolve'&&networkGuest){
+      applyRemoteResolve(payload);
+    }else if(message?.type==='judged'&&networkGuest){
+      applyRemoteJudgment(payload);
+    }else if(message?.type==='snapshot'&&networkGuest){
+      applyNetworkSnapshot(payload);
+    }else if(message?.type==='pause-request'&&multiplayerRole==='host'){
+      openPause(false);
+    }else if(message?.type==='paused'&&networkGuest){
+      openPause(true);
+    }else if(message?.type==='resume-request'&&multiplayerRole==='host'){
+      resumeRun(false);
+    }else if(message?.type==='resumed'&&networkGuest){
+      resumeRun(true);
+    }else if(message?.type==='game-end'&&networkGuest){
+      if(Array.isArray(payload?.reviewHistory))state.reviewHistory=payload.reviewHistory;if(payload?.finalState)applyNetworkSnapshot(payload.finalState);endRun(true);
+    }
+  }
+  function applyRemoteQuestion(payload){
+    if(!state.running||!payload?.question)return;state.token=payload.token;state.question={...payload.question};state.accepting=true;state.phase='question';state.phaseT=0;state.obstacle=null;resetReady();ui.jump.disabled=false;ui.jump2.disabled=true;ui.replay.disabled=false;ui.kana.textContent=state.question.shown;ui.count.textContent='';setStatus(tr().listen);speak(state.question.audio,true,state.question.audioPath);playTimerSound();startQuestionTimer(3000);later(()=>{if(!state.running||state.token!==payload.token)return;stopTimerSound();stopQuestionTimer();state.accepting=false;ui.jump.disabled=true;ui.replay.disabled=true},3000);
+  }
+  function applyRemoteResolve(payload){
+    if(!state.running||!payload)return;state.accepting=false;state.phase='reveal';state.phaseT=0;state.question={...payload.question};state.obstacle=payload.obstacle?{...payload.obstacle}:null;state.jumpReady=Boolean(payload.jumpReady);state.jumpReady2=Boolean(payload.jumpReady2);ui.jump.disabled=true;ui.replay.disabled=true;ui.count.textContent='';setStatus(state.question.match?tr().match:tr().different);
+    if(state.jumpReady){state.playerV=JUMP_VELOCITY;state.playerY=-1;state.wasAirborne=true;state.characterAnim=null}if(state.jumpReady2){state.playerV2=JUMP_VELOCITY;state.playerY2=-1;state.wasAirborne2=true;state.characterAnim2=null}if(localPlayer===2&&state.jumpReady2)playMovementSound(jumpAudio);
+  }
+  function applyRemoteJudgment(payload){
+    if(!payload)return;applyNetworkSnapshot(payload.state);if(!payload.ok){startHitEffect();setStatus(tr().miss,'bad')}else setStatus(payload.power?tr().power:tr().correct,'good');
+  }
   function power(){let p=powers[0];for(const x of powers)if(state.combo>=x.at)p=x;return p}
   function characterForm(){return state.combo>=20?'super':state.combo>=3?'normal':'lux'}
   function zoraForm(){return state.combo>=20?'scooter':state.combo>=3?'uniform':'sweatsuit'}
@@ -541,8 +650,10 @@
   function updateHud(){const text=tr();ui.heart.textContent='♥ '.repeat(state.hearts).trim()||'—';ui.combo.innerHTML=`<small>${text.combo}</small>${state.combo}`;ui.distance.innerHTML=`<small>${text.dist}</small>${Math.floor(state.distance)}`;const si=stageIndex(),stageName=text.stages[si];ui.stage.textContent=`${text.stage} ${si+1}・${stageName}`;if(si!==state.stage){state.stage=si;syncStageMusic(si);if(si===4)resetHorrorAudio();else stopHorrorSounds();flash();setStatus(`${text.newStage}: ${stageName}`,'good')}}
   function setStatus(text,kind=''){ui.status.textContent=text;ui.status.className='status '+kind}
   function setReady(v,player=1){
-    const button=player===2?ui.jump2:ui.jump;if(player===2)state.jumpReady2=v;else state.jumpReady=v;
-    button.classList.toggle('ready',v);const label=v?jumpCancelUi[titleLanguage]:tr().jump;button.textContent=playerCount===2?`P${player}\n${label}`:label;
+    if(player===2)state.jumpReady2=v;else state.jumpReady=v;
+    if(playerCount===2&&multiplayerRole&&player!==localPlayer)return;
+    const button=playerCount===2&&multiplayerRole?ui.jump:player===2?ui.jump2:ui.jump;
+    button.classList.toggle('ready',v);const label=v?jumpCancelUi[titleLanguage]:tr().jump;button.textContent=playerCount===2&&!multiplayerRole?`P${player}\n${label}`:label;
   }
   function resetReady(){setReady(false,1);setReady(false,2)}
   function flash(){ui.flash.className='flash';void ui.flash.offsetWidth;ui.flash.classList.add('on')}
@@ -691,13 +802,13 @@
     return candidates[Math.floor(Math.random()*candidates.length)];
   }
   function question(){
-    if(!state.running||state.paused||state.transitioning||state.transitionPending!==null||state.hearts<=0)return;
+    if(networkGuest||!state.running||state.paused||state.transitioning||state.transitionPending!==null||state.hearts<=0)return;
     const currentStage=stageIndex(),nextStage=stages[currentStage+1];
     if(nextStage&&nextStage.at-state.distance<=STAGE_QUESTION_GUARD_DISTANCE){state.distance=nextStage.at-.01;beginStageTransition(currentStage+1);return}
     state.token++;const token=state.token,audio=nextKana(),match=nextMatch(),shown=match?audio:balancedDifferentKana(audio);
     state.shownCounts.set(shown,(state.shownCounts.get(shown)||0)+1);
     state.question={audio,shown,match,audioPath:kanaAudioPath(audio)};state.practiced.set(audio,(state.practiced.get(audio)||0)+1);state.accepting=true;state.phase='question';state.phaseT=0;state.obstacle=null;
-    resetReady();ui.jump.disabled=false;ui.jump2.disabled=playerCount!==2;ui.replay.disabled=false;ui.kana.textContent=shown;ui.count.textContent='';setStatus(tr().listen);speak(audio,true,state.question.audioPath);playTimerSound();startQuestionTimer(3000);
+    resetReady();ui.jump.disabled=false;ui.jump2.disabled=true;ui.replay.disabled=false;ui.kana.textContent=shown;ui.count.textContent='';setStatus(tr().listen);speak(audio,true,state.question.audioPath);playTimerSound();startQuestionTimer(3000);sendNetwork('question',{token,question:{...state.question}});
     later(()=>{if(!state.running||state.paused||token!==state.token)return;stopTimerSound();stopQuestionTimer();state.accepting=false;ui.jump.disabled=true;ui.jump2.disabled=true;ui.replay.disabled=true;resolve(token)},3000);
   }
   function beginStartCountdown(){
@@ -706,7 +817,7 @@
     const tick=()=>{if(!state.running||state.paused||token!==state.token)return;if(n>0){ui.count.textContent=n--;later(tick,1000);return}stopTimerSound();ui.count.textContent='GO!';state.starting=false;ui.pause.disabled=false;state.last=performance.now();later(()=>{if(!state.running||state.paused||token!==state.token)return;ui.count.textContent='';question()},450)};
     tick();
   }
-  function resolve(token){if(!state.running||token!==state.token)return;const q=state.question,stageNumber=stageIndex();state.phase='reveal';state.phaseT=0;const p1Correct=state.jumpReady===q.match,p2Correct=playerCount===1?p1Correct:state.jumpReady2===q.match,teamCorrect=p1Correct||p2Correct;q.playerCorrect=[p1Correct,p2Correct];q.teamCorrect=teamCorrect;state.player1Correct+=p1Correct?1:0;if(playerCount===2)state.player2Correct+=p2Correct?1:0;const type=q.match?'jump':'duck',choices=stageObstacleSets[stageNumber][type],assetKey=choices[Math.floor(Math.random()*choices.length)],asset=obstacleAssets[assetKey];state.obstacle={type,x:playerScreenX()+OBSTACLE_SPAWN_AHEAD,assetKey,variant:Math.floor(Math.random()*(asset.frames||1)),token,resolved:false};ui.count.textContent='';setStatus(q.match?tr().match:tr().different);if(playerCount===2){if(state.jumpReady){state.playerV=JUMP_VELOCITY;state.playerY=-1;state.wasAirborne=true;state.characterAnim=null}if(state.jumpReady2){state.playerV2=JUMP_VELOCITY;state.playerY2=-1;state.wasAirborne2=true;state.characterAnim2=null}if(state.jumpReady||state.jumpReady2)playMovementSound(jumpAudio)}else{const teamJump=teamCorrect?q.match:!q.match;if(teamJump){state.playerV=JUMP_VELOCITY;state.playerY=-1;state.wasAirborne=true;state.characterAnim=null;playMovementSound(jumpAudio)}}}
+  function resolve(token){if(!state.running||token!==state.token)return;const q=state.question,stageNumber=stageIndex();state.phase='reveal';state.phaseT=0;const p1Correct=state.jumpReady===q.match,p2Correct=playerCount===1?p1Correct:state.jumpReady2===q.match,teamCorrect=p1Correct||p2Correct;q.playerCorrect=[p1Correct,p2Correct];q.teamCorrect=teamCorrect;state.player1Correct+=p1Correct?1:0;if(playerCount===2)state.player2Correct+=p2Correct?1:0;const type=q.match?'jump':'duck',choices=stageObstacleSets[stageNumber][type],assetKey=choices[Math.floor(Math.random()*choices.length)],asset=obstacleAssets[assetKey];state.obstacle={type,x:playerScreenX()+OBSTACLE_SPAWN_AHEAD,assetKey,variant:Math.floor(Math.random()*(asset.frames||1)),token,resolved:false};ui.count.textContent='';setStatus(q.match?tr().match:tr().different);if(playerCount===2){if(state.jumpReady){state.playerV=JUMP_VELOCITY;state.playerY=-1;state.wasAirborne=true;state.characterAnim=null}if(state.jumpReady2){state.playerV2=JUMP_VELOCITY;state.playerY2=-1;state.wasAirborne2=true;state.characterAnim2=null}if(state.jumpReady||state.jumpReady2)playMovementSound(jumpAudio)}else{const teamJump=teamCorrect?q.match:!q.match;if(teamJump){state.playerV=JUMP_VELOCITY;state.playerY=-1;state.wasAirborne=true;state.characterAnim=null;playMovementSound(jumpAudio)}}sendNetwork('resolve',{question:{...q},obstacle:{...state.obstacle},jumpReady:state.jumpReady,jumpReady2:state.jumpReady2});sendNetworkSnapshot(performance.now(),true)}
   function judge(token,collided){
     if(!state.running||token!==state.token)return;
     const ok=!collided,previousForm=characterForm();state.answered++;state.reviewHistory.push({kana:state.question.shown,ok});
@@ -724,10 +835,11 @@
       state.hearts--;state.combo=0;startHitEffect();setStatus(tr().miss,'bad');
       if(playerCount===1)setCharacterAnimation(state.hearts<=0?'defeated':'hit',state.hearts<=0?950:680,{form:previousForm});
     }
-    updateHud();if(state.hearts<=0){later(endRun,900)}else if(state.transitionPending!==null){const nextIndex=state.transitionPending;later(()=>beginStageTransition(nextIndex),350)}else{later(question,900)}
+    updateHud();sendNetwork('judged',{ok,power:Boolean(powers.find(p=>p.at===state.combo)),state:serializeNetworkState()});if(state.hearts<=0){later(endRun,900)}else if(state.transitionPending!==null){const nextIndex=state.transitionPending;later(()=>beginStageTransition(nextIndex),350)}else{later(question,900)}
   }
   function burst(x,y,color){for(let i=0;i<28;i++)state.particles.push({x,y,vx:(Math.random()-.5)*280,vy:(Math.random()-.7)*260,life:1,color})}
-  function toggleReady(player=1){if(!state.running||state.paused||!state.accepting||player===2&&playerCount!==2)return;setReady(player===2?!state.jumpReady2:!state.jumpReady,player)}
+  function toggleReady(player=1){if(!state.running||state.paused||!state.accepting||player===2&&playerCount!==2)return;const next=player===2?!state.jumpReady2:!state.jumpReady;setReady(next,player);if(networkGuest&&player===2)try{multiplayerBridge?.send('input-ready',{ready:next,token:state.token})}catch(_){}}
+  function toggleLocalReady(){toggleReady(playerCount===2&&multiplayerRole?localPlayer:1)}
 
   let tutorialShownThisSession=false,tutorialStep=0,tutorialFromPause=false;
   const tutorialTargets=['kanaPanel','jumpBtn','pauseBtn'];
@@ -758,25 +870,31 @@
   function nextTutorialStep(){if(tutorialStep<tourUi[titleLanguage].steps.length-1){tutorialStep++;renderTutorialStep()}else closeTutorial()}
   function previousTutorialStep(){if(tutorialStep>0){tutorialStep--;renderTutorialStep()}}
 
-  function openPause(){
+  function openPause(fromNetwork=false){
     if(!state.running||state.paused||state.tutorialActive||state.starting||state.transitioning||state.transitionPending!==null)return;
+    if(networkGuest&&!fromNetwork){try{multiplayerBridge?.send('pause-request',{})}catch(_){}return}
     state.paused=true;state.accepting=false;state.token++;clearTimers();resetReady();stopTimerSound();stopQuestionTimer();ui.jump.disabled=true;ui.jump2.disabled=true;ui.replay.disabled=true;ui.count.textContent='';
     cancelSpeech();if(activeMusic)activeMusic.pause();stopHorrorSounds();cancelAnimationFrame(raf);ui.pauseMenu.classList.add('active');$('resumeBtn').focus();
+    if(multiplayerRole==='host'&&!fromNetwork)sendNetwork('paused',{});
   }
-  function resumeRun(){
+  function resumeRun(fromNetwork=false){
     if(!state.running||!state.paused)return;
+    if(networkGuest&&!fromNetwork){try{multiplayerBridge?.send('resume-request',{})}catch(_){}return}
     ui.pauseMenu.classList.remove('active');state.paused=false;state.last=performance.now();syncStageMusic(stageIndex());if(stageIndex()===4)nextBirdAt=performance.now()+5000+Math.random()*7000;raf=requestAnimationFrame(loop);
     if(state.hearts<=0)endRun();else later(question,350);
+    if(multiplayerRole==='host'&&!fromNetwork)sendNetwork('resumed',{});
   }
   function returnToTitle(){
+    if(multiplayerBridge?.connected)try{multiplayerBridge.send('peer-left',{})}catch(_){}
     state.running=false;state.paused=false;state.tutorialActive=false;state.starting=false;state.transitioning=false;state.transitionPending=null;state.stageTransition=null;state.accepting=false;state.token++;clearTimers();cancelAnimationFrame(raf);stopTimerSound();stopQuestionTimer();
-    cancelSpeech();stopHorrorSounds();ui.pauseMenu.classList.remove('active');$('tutorial').classList.remove('active');showTitle();
+    cancelSpeech();stopHorrorSounds();ui.pauseMenu.classList.remove('active');$('tutorial').classList.remove('active');closeMultiplayerConnection();showTitle();
   }
   function giveUp(){if(!state.running)return;state.paused=false;ui.pauseMenu.classList.remove('active');endRun()}
 
-  function startRun(){clearTimers();if(scriptMode==='katakana'||playerCount===2)preloadStageOneZora();ensureAudioContext();unlockTimerSound();correctAudio.forEach(audio=>{if(audio){audio.pause();audio.currentTime=0}});damageAudio.pause();damageAudio.currentTime=0;stopTimerSound();stopQuestionTimer();resetHorrorAudio();loadStageObstacleImages(0);cancelSpeech();const showTutorial=!tutorialShownThisSession;Object.assign(state,{running:true,paused:false,tutorialActive:showTutorial,starting:true,transitioning:false,transitionPending:null,stageTransition:null,hearts:3,combo:0,maxCombo:0,score:0,distance:0,answered:0,correct:0,player1Correct:0,player2Correct:0,jumpReady:false,jumpReady2:false,accepting:false,question:null,token:state.token+1,voiceSpeaking:false,phase:'idle',phaseT:0,obstacle:null,stage:0,practiced:new Map(),reviewHistory:[],matchDeck:[],matchHistory:[],kanaDeck:[],shownCounts:new Map(),lastKana:'',last:performance.now(),scroll:0,playerY:0,playerV:0,wasAirborne:false,characterAnim:null,playerY2:0,playerV2:0,wasAirborne2:false,characterAnim2:null,hitEffect:null,shake:0,particles:[]});syncStageMusic(0);$('tutorial').classList.remove('active');ui.pauseMenu.classList.remove('active');ui.pause.disabled=true;show('game');resize();updateHud();ui.kana.textContent='—';ui.count.textContent='';ui.jump.disabled=true;ui.jump2.disabled=true;ui.replay.disabled=true;resetReady();setStatus(tr().ready);cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);if(showTutorial)openTutorial();else later(beginStartCountdown,350)}
-  function endRun(){
+  function startRun(fromNetwork=false){clearTimers();if(scriptMode==='katakana'||playerCount===2)preloadStageOneZora();ensureAudioContext();unlockTimerSound();correctAudio.forEach(audio=>{if(audio){audio.pause();audio.currentTime=0}});damageAudio.pause();damageAudio.currentTime=0;stopTimerSound();stopQuestionTimer();resetHorrorAudio();loadStageObstacleImages(0);cancelSpeech();const showTutorial=playerCount===1&&!tutorialShownThisSession;Object.assign(state,{running:true,paused:false,tutorialActive:showTutorial,starting:true,transitioning:false,transitionPending:null,stageTransition:null,hearts:3,combo:0,maxCombo:0,score:0,distance:0,answered:0,correct:0,player1Correct:0,player2Correct:0,jumpReady:false,jumpReady2:false,accepting:false,question:null,token:state.token+1,voiceSpeaking:false,phase:'idle',phaseT:0,obstacle:null,stage:0,practiced:new Map(),reviewHistory:[],matchDeck:[],matchHistory:[],kanaDeck:[],shownCounts:new Map(),lastKana:'',last:performance.now(),scroll:0,playerY:0,playerV:0,wasAirborne:false,characterAnim:null,playerY2:0,playerV2:0,wasAirborne2:false,characterAnim2:null,hitEffect:null,shake:0,particles:[]});syncStageMusic(0);$('tutorial').classList.remove('active');ui.pauseMenu.classList.remove('active');ui.pause.disabled=true;show('game');resize();updateHud();ui.kana.textContent='—';ui.count.textContent='';ui.jump.disabled=true;ui.jump2.disabled=true;ui.replay.disabled=true;resetReady();setStatus(tr().ready);cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);if(playerCount===2&&multiplayerRole==='host'&&!fromNetwork)sendNetwork('game-start',{language:titleLanguage,script:scriptMode,course:courseMode});if(showTutorial)openTutorial();else later(beginStartCountdown,350)}
+  function endRun(fromNetwork=false){
     if(!state.running)return;
+    if(playerCount===2&&multiplayerRole==='host'&&!fromNetwork)sendNetwork('game-end',{finalState:serializeNetworkState(),reviewHistory:state.reviewHistory});
     state.running=false;state.paused=false;state.tutorialActive=false;state.starting=false;state.transitioning=false;state.transitionPending=null;state.stageTransition=null;state.accepting=false;state.token++;clearTimers();stopTimerSound();stopQuestionTimer();
     cancelSpeech();if(activeMusic){activeMusic.pause();activeMusic.currentTime=0}activeMusic=null;activeMusicKey='';stopHorrorSounds();cancelAnimationFrame(raf);ui.pauseMenu.classList.remove('active');
     const text=tr(),resultBackground=stageBackgroundFile(stageIndex());
@@ -928,7 +1046,7 @@
     if(state.obstacle){
       const obstacle=state.obstacle;obstacle.x-=p.speed*dt;
       if(coop){drawObstacle(obstacle,laneTop,s,'back',.68);drawObstacle(obstacle,laneBottom,s,'back',.68)}else drawObstacle(obstacle,ground,s,'back');
-      if(!obstacle.resolved&&obstacle.x<=playerScreenX()+OBSTACLE_CONTACT_AHEAD){
+      if(!networkGuest&&!obstacle.resolved&&obstacle.x<=playerScreenX()+OBSTACLE_CONTACT_AHEAD){
         obstacle.resolved=true;
         // Ground obstacles hurt unless the character has cleared them. Upper
         // obstacles (torii crossbars, signs, branches, etc.) hurt while airborne.
@@ -958,8 +1076,8 @@
       else if(now<state.hitEffect.stopEnd)timeScale=0;
       else if(now<state.hitEffect.slowEnd)timeScale=.18;
     }
-    updateStageTransition(now);
-    let step=(state.tutorialActive||state.starting||state.transitioning)?0:dt*timeScale;state.phaseT+=step;const p=power();let advanceDistance=state.transitionPending===null;
+    if(!networkGuest)updateStageTransition(now);
+    let step=(networkGuest||state.tutorialActive||state.starting||state.transitioning)?0:dt*timeScale;state.phaseT+=step;const p=power();let advanceDistance=state.transitionPending===null;
     const currentStage=stageIndex(),nextStage=stages[currentStage+1];
     if(step>0&&nextStage&&state.distance+p.speed*step*.34>=nextStage.at){
       state.distance=nextStage.at-.01;advanceDistance=false;
@@ -969,7 +1087,7 @@
     const jumpCeiling=-Math.max(34,H*JUMP_CEILING_RATIO);if(state.playerY<jumpCeiling){state.playerY=jumpCeiling;if(state.playerV<0)state.playerV=0}if(state.playerY>=0){state.playerY=0;state.playerV=0;if(state.wasAirborne){state.wasAirborne=false;playMovementSound(landingAudio);if(state.transitionPending!==null||!state.characterAnim)setCharacterAnimation('land',260)}}
     if(playerCount===2){if(state.playerY2<jumpCeiling){state.playerY2=jumpCeiling;if(state.playerV2<0)state.playerV2=0}if(state.playerY2>=0){state.playerY2=0;state.playerV2=0;if(state.wasAirborne2){state.wasAirborne2=false;playMovementSound(landingAudio);if(state.transitionPending!==null||!state.characterAnim2)setCharacterAnimation2('land',260)}}}
     if(state.transitionPending!==null&&!state.wasAirborne&&state.playerY>=0&&!(state.characterAnim?.type==='land'&&now<state.characterAnim.end)&&!(playerCount===2&&(state.wasAirborne2||state.playerY2<0||state.characterAnim2?.type==='land'&&now<state.characterAnim2.end)))beginStageTransition(state.transitionPending);
-    drawWorld(step);updateHud();updateHorrorAudio(now,stageIndex());raf=requestAnimationFrame(loop);
+    drawWorld(step);updateHud();updateHorrorAudio(now,stageIndex());sendNetworkSnapshot(now);raf=requestAnimationFrame(loop);
   }
 
   document.querySelectorAll('.language-choice').forEach(button=>button.addEventListener('click',()=>applyTitleLanguage(button.dataset.language)));
@@ -988,7 +1106,7 @@
   [['scriptHelpBtn','scriptHelp'],['courseHelpBtn','courseHelp'],['playerHelpBtn','playerHelp'],['handHelpBtn','handHelp']].forEach(([button,panel])=>$(button).addEventListener('click',()=>toggleSettingHelp(button,panel)));
   $('tutorialBack').addEventListener('click',previousTutorialStep);$('tutorialNext').addEventListener('click',nextTutorialStep);
   ui.pause.addEventListener('click',openPause);$('resumeBtn').addEventListener('click',resumeRun);$('pauseTutorialBtn').addEventListener('click',()=>openTutorial(true));$('pauseTitleBtn').addEventListener('click',returnToTitle);$('giveUpBtn').addEventListener('click',giveUp);
-  $('startBtn').addEventListener('click',startRun);$('retryBtn').addEventListener('click',startRun);$('titleBtn').addEventListener('click',showTitle);ui.jump.addEventListener('click',()=>toggleReady(1));ui.jump2.addEventListener('click',()=>toggleReady(2));ui.canvas.addEventListener('pointerdown',()=>{if(playerCount===1)toggleReady(1)});ui.replay.addEventListener('click',()=>state.question&&state.accepting&&speak(state.question.audio,true,state.question.audioPath));ui.mute.addEventListener('click',toggleMusicMute);ui.titleMute.addEventListener('click',toggleMusicMute);window.addEventListener('keydown',e=>{if(e.repeat||!state.running)return;if(['Space','ArrowUp'].includes(e.code)){e.preventDefault();toggleReady(1)}else if(playerCount===2&&['Enter','NumpadEnter'].includes(e.code)){e.preventDefault();toggleReady(2)}});document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelSpeech();correctAudio.forEach(audio=>audio?.pause());damageAudio.pause();stopTimerSound();if(activeMusic)activeMusic.pause();stopHorrorSounds()}else if(!state.musicMuted&&!state.paused){if(state.running)syncStageMusic(stageIndex());else if(ui.title.classList.contains('active'))showTitle()}});
+  $('startBtn').addEventListener('click',()=>playerCount===2?openMultiplayerLobby():startRun());$('retryBtn').addEventListener('click',()=>{if(playerCount===2){closeMultiplayerConnection();showTitle();openMultiplayerLobby()}else startRun()});$('titleBtn').addEventListener('click',()=>{closeMultiplayerConnection();showTitle()});$('createRoomBtn').addEventListener('click',createMultiplayerRoom);$('joinRoomBtn').addEventListener('click',joinMultiplayerRoom);$('closeLobbyBtn').addEventListener('click',closeMultiplayerLobby);$('roomCodeInput').addEventListener('input',event=>event.target.value=event.target.value.toUpperCase().replace(/[^A-Z2-9]/g,'').slice(0,8));ui.jump.addEventListener('click',toggleLocalReady);ui.jump2.addEventListener('click',()=>toggleReady(2));ui.canvas.addEventListener('pointerdown',()=>{if(playerCount===1)toggleReady(1)});ui.replay.addEventListener('click',()=>state.question&&state.accepting&&speak(state.question.audio,true,state.question.audioPath));ui.mute.addEventListener('click',toggleMusicMute);ui.titleMute.addEventListener('click',toggleMusicMute);window.addEventListener('keydown',e=>{if(e.repeat||!state.running)return;if(['Space','ArrowUp','Enter','NumpadEnter'].includes(e.code)){e.preventDefault();toggleLocalReady()}});document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelSpeech();correctAudio.forEach(audio=>audio?.pause());damageAudio.pause();stopTimerSound();if(activeMusic)activeMusic.pause();stopHorrorSounds()}else if(!state.musicMuted&&!state.paused){if(state.running)syncStageMusic(stageIndex());else if(ui.title.classList.contains('active'))showTitle()}});
   function unlockTitleMusic(event){
     if(event?.target instanceof Element&&event.target.closest('#titleMuteBtn'))return;
     if(!ui.title.classList.contains('active')||state.musicMuted)return;

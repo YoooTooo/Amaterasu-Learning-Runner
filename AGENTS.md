@@ -44,6 +44,9 @@ git diff --check
 - Current-stage BGM continues during the transition and switches only when the new stage begins.
 - No question may start within `STAGE_QUESTION_GUARD_DISTANCE` of the next stage.
 - Stage-transition frames come from the current Amaterasu form (`lux`, `normal`, or `super`).
+- `2 PLAYERS` is a two-device WebRTC mode: host=P1 Amaterasu, guest=P2 Zora. Both devices render both lanes, each device has one local JUMP button, and the host is authoritative for questions and game state.
+- Multiplayer code is separated into `packages/multiplayer/`, `packages/runner-adapter/`, and `workers/signaling/`. The static game loads the generated `asset/js/kami-multiplayer.js` bundle.
+- Production signaling is deployed at `https://kami-nihongo-signaling.kamixnihongo.workers.dev` on the Cloudflare Free plan. Local multiplayer uses the Worker on port 8787 and the game on port 5173.
 
 ## Audio paths and policy
 

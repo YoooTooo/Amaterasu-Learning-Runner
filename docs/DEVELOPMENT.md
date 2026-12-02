@@ -258,6 +258,21 @@ When adding assets, avoid `preload='auto'` for entire collections. Create or ass
 - Tutorial and start countdown freeze movement.
 - The pause button is disabled during start and stage-transition animations.
 
+## Network co-op
+
+`2 PLAYERS` is a two-device WebRTC co-op mode. The host controls Amaterasu (P1), and the guest controls Zora (P2). Both devices render both lanes, but each device shows only one JUMP button for its local character. The host authoritatively controls questions, obstacles, HP, combo, score, and distance; the guest sends input and renders host snapshots.
+
+The reusable TypeScript SDK is under `packages/multiplayer/`, the runner-specific adapter is under `packages/runner-adapter/`, and the signaling Worker is under `workers/signaling/`. The browser bundle used by the static game is `asset/js/kami-multiplayer.js`.
+
+Local multiplayer requires the signaling Worker and a local web server:
+
+```sh
+npm run dev:signaling
+npx vite --host 0.0.0.0 --port 5173
+```
+
+Production multiplayer uses `https://kami-nihongo-signaling.kamixnihongo.workers.dev`, assigned to `window.KAMI_SIGNALING_URL` before the game initializes. The Worker runs on Cloudflare's Free plan; `workers/signaling/wrangler.jsonc` allows the GitHub Pages origin and the two local development origins.
+
 ## Publishing
 
 Changes pushed to `main` trigger the GitHub Pages deployment workflow. The deployment can be checked with:
