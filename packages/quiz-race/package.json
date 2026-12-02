@@ -1,0 +1,1 @@
+{"name":"@kami-nihongo/quiz-race","version":"0.1.0","private":true,"type":"module","main":"./src/index.js","exports":{".":"./src/index.js"},"scripts":{"test":"vitest run","typecheck":"tsc -p tsconfig.json --noEmit"}}

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "seed": "kana-a-episode-01",
+  "winner": "zora",
+  "pattern": "comeback",
+  "durationMs": 15000,
+  "title": "Which kana is あ?",
+  "answer": "あ",
+  "stage": 1
+}
