@@ -285,7 +285,7 @@
   let scriptMode='hiragana',courseMode='basic';
   try{scriptMode=localStorage.getItem('amaterasu-script-v1')||'hiragana';courseMode=localStorage.getItem('amaterasu-course-v1')||'basic'}catch(_){}
   let leftHanded=false,playerCount=1;
-  let multiplayerBridge=null,multiplayerRole=null,localPlayer=1,networkGuest=false,lastNetworkSnapshotAt=0;
+  let multiplayerBridge=null,multiplayerRole=null,localPlayer=1,networkGuest=false,lastNetworkSnapshotAt=0,networkTargetState=null,networkHasSnapshot=false;
   try{leftHanded=localStorage.getItem('amaterasu-left-handed-v1')==='yes'}catch(_){}
   try{playerCount=localStorage.getItem('amaterasu-player-count-v1')==='2'?2:1}catch(_){}
   function applyHandedness(value){
@@ -522,7 +522,7 @@
     const text=multiplayerUi[titleLanguage];$('multiplayerLobby').classList.add('active');$('roomCodeDisplay').textContent='--------';$('roomCodeInput').value='';updateLobbyStatus(text.idle,false);$('createRoomBtn').focus();
   }
   function closeMultiplayerConnection(){
-    multiplayerBridge?.close();multiplayerBridge=null;multiplayerRole=null;localPlayer=1;networkGuest=false;lastNetworkSnapshotAt=0;$('connectionRole').textContent='';
+    multiplayerBridge?.close();multiplayerBridge=null;multiplayerRole=null;localPlayer=1;networkGuest=false;lastNetworkSnapshotAt=0;networkTargetState=null;networkHasSnapshot=false;$('connectionRole').textContent='';
   }
   function closeMultiplayerLobby(){closeMultiplayerConnection();$('multiplayerLobby').classList.remove('active');$('multiplayerLobby').classList.remove('busy')}
   function makeMultiplayerBridge(){
@@ -550,7 +550,7 @@
   }
   function sendNetwork(type,payload){if(multiplayerBridge?.connected&&multiplayerRole==='host')try{multiplayerBridge.send(type,payload)}catch(_){}}
   function serializeNetworkState(){
-    return {hearts:state.hearts,combo:state.combo,maxCombo:state.maxCombo,score:state.score,distance:state.distance,answered:state.answered,correct:state.correct,player1Correct:state.player1Correct,player2Correct:state.player2Correct,phase:state.phase,phaseT:state.phaseT,stage:state.stage,scroll:state.scroll,playerY:state.playerY,playerV:state.playerV,wasAirborne:state.wasAirborne,playerY2:state.playerY2,playerV2:state.playerV2,wasAirborne2:state.wasAirborne2,jumpReady:state.jumpReady,jumpReady2:state.jumpReady2,accepting:state.accepting,obstacle:state.obstacle?{...state.obstacle}:null};
+    return {viewportWidth:W,hearts:state.hearts,combo:state.combo,maxCombo:state.maxCombo,score:state.score,distance:state.distance,answered:state.answered,correct:state.correct,player1Correct:state.player1Correct,player2Correct:state.player2Correct,phase:state.phase,phaseT:state.phaseT,stage:state.stage,scroll:state.scroll,playerY:state.playerY,playerV:state.playerV,wasAirborne:state.wasAirborne,playerY2:state.playerY2,playerV2:state.playerV2,wasAirborne2:state.wasAirborne2,jumpReady:state.jumpReady,jumpReady2:state.jumpReady2,accepting:state.accepting,obstacle:state.obstacle?{...state.obstacle}:null};
   }
   function sendNetworkSnapshot(now=performance.now(),force=false){
     if(multiplayerRole!=='host'||!multiplayerBridge?.connected||!state.running||!force&&now-lastNetworkSnapshotAt<100)return;
@@ -558,8 +558,24 @@
   }
   function applyNetworkSnapshot(snapshot){
     if(!networkGuest||!snapshot||typeof snapshot!=='object')return;
-    ['hearts','combo','maxCombo','score','distance','answered','correct','player1Correct','player2Correct','phase','phaseT','stage','scroll','playerY','playerV','playerY2','playerV2'].forEach(key=>{if(snapshot[key]!==undefined)state[key]=snapshot[key]});
-    state.wasAirborne=Boolean(snapshot.wasAirborne);state.wasAirborne2=Boolean(snapshot.wasAirborne2);state.accepting=Boolean(snapshot.accepting);state.jumpReady=Boolean(snapshot.jumpReady);state.jumpReady2=Boolean(snapshot.jumpReady2);state.obstacle=snapshot.obstacle?{...snapshot.obstacle}:null;updateHud();
+    const target={...snapshot};
+    if(target.obstacle){
+      const sourceWidth=Math.max(1,Number(target.viewportWidth)||W);target.obstacle={...target.obstacle,x:Number(target.obstacle.x)/sourceWidth*W};loadObstacleImage(target.obstacle.assetKey);
+    }
+    const targetStage=stages.reduce((found,stage,index)=>Number(target.distance)>=stage.at?index:found,0);loadStageObstacleImages(targetStage);stages[targetStage]?.backgrounds.forEach(loadBackground);
+    ['hearts','combo','maxCombo','score','answered','correct','player1Correct','player2Correct','phase','stage'].forEach(key=>{if(target[key]!==undefined)state[key]=target[key]});
+    state.wasAirborne=Boolean(target.wasAirborne);state.wasAirborne2=Boolean(target.wasAirborne2);state.accepting=Boolean(target.accepting);state.jumpReady=Boolean(target.jumpReady);state.jumpReady2=Boolean(target.jumpReady2);
+    const newObstacle=target.obstacle,oldObstacle=state.obstacle;
+    if(!newObstacle)state.obstacle=null;
+    else if(!oldObstacle||oldObstacle.token!==newObstacle.token||oldObstacle.assetKey!==newObstacle.assetKey)state.obstacle={...newObstacle};
+    if(!networkHasSnapshot){['distance','phaseT','scroll','playerY','playerV','playerY2','playerV2'].forEach(key=>{if(target[key]!==undefined)state[key]=target[key]});networkHasSnapshot=true}
+    networkTargetState=target;updateHud();
+  }
+  function interpolateNetworkState(dt){
+    const target=networkTargetState;if(!networkGuest||!target)return;
+    const blend=1-Math.exp(-Math.max(0,dt)*18),continuous=['distance','phaseT','scroll','playerY','playerV','playerY2','playerV2'];
+    continuous.forEach(key=>{const value=Number(target[key]);if(!Number.isFinite(value))return;const current=Number(state[key])||0;state[key]=Math.abs(value-current)>Math.max(180,Math.abs(value)*.25)?value:current+(value-current)*blend});
+    if(target.obstacle&&state.obstacle&&target.obstacle.token===state.obstacle.token){const value=Number(target.obstacle.x);if(Number.isFinite(value)){const difference=value-state.obstacle.x;state.obstacle.x=Math.abs(difference)>W*.35?value:state.obstacle.x+difference*blend}state.obstacle.resolved=Boolean(target.obstacle.resolved)}
   }
   function handleNetworkMessage(message){
     const payload=message?.payload;
@@ -591,7 +607,7 @@
     if(!state.running||!payload?.question)return;state.token=payload.token;state.question={...payload.question};state.accepting=true;state.phase='question';state.phaseT=0;state.obstacle=null;resetReady();ui.jump.disabled=false;ui.jump2.disabled=true;ui.replay.disabled=false;ui.kana.textContent=state.question.shown;ui.count.textContent='';setStatus(tr().listen);speak(state.question.audio,true,state.question.audioPath);playTimerSound();startQuestionTimer(3000);later(()=>{if(!state.running||state.token!==payload.token)return;stopTimerSound();stopQuestionTimer();state.accepting=false;ui.jump.disabled=true;ui.replay.disabled=true},3000);
   }
   function applyRemoteResolve(payload){
-    if(!state.running||!payload)return;state.accepting=false;state.phase='reveal';state.phaseT=0;state.question={...payload.question};state.obstacle=payload.obstacle?{...payload.obstacle}:null;state.jumpReady=Boolean(payload.jumpReady);state.jumpReady2=Boolean(payload.jumpReady2);ui.jump.disabled=true;ui.replay.disabled=true;ui.count.textContent='';setStatus(state.question.match?tr().match:tr().different);
+    if(!state.running||!payload)return;state.accepting=false;state.phase='reveal';state.phaseT=0;state.question={...payload.question};state.obstacle=payload.obstacle?{...payload.obstacle,x:Number(payload.obstacle.x)/(Number(payload.viewportWidth)||W)*W}:null;if(state.obstacle)loadObstacleImage(state.obstacle.assetKey);state.jumpReady=Boolean(payload.jumpReady);state.jumpReady2=Boolean(payload.jumpReady2);ui.jump.disabled=true;ui.replay.disabled=true;ui.count.textContent='';setStatus(state.question.match?tr().match:tr().different);
     if(state.jumpReady){state.playerV=JUMP_VELOCITY;state.playerY=-1;state.wasAirborne=true;state.characterAnim=null}if(state.jumpReady2){state.playerV2=JUMP_VELOCITY;state.playerY2=-1;state.wasAirborne2=true;state.characterAnim2=null}if(localPlayer===2&&state.jumpReady2)playMovementSound(jumpAudio);
   }
   function applyRemoteJudgment(payload){
@@ -819,7 +835,7 @@
     const tick=()=>{if(!state.running||state.paused||token!==state.token)return;if(n>0){ui.count.textContent=n--;later(tick,1000);return}stopTimerSound();ui.count.textContent='GO!';state.starting=false;ui.pause.disabled=false;state.last=performance.now();later(()=>{if(!state.running||state.paused||token!==state.token)return;ui.count.textContent='';question()},450)};
     tick();
   }
-  function resolve(token){if(!state.running||token!==state.token)return;const q=state.question,stageNumber=stageIndex();state.phase='reveal';state.phaseT=0;const p1Correct=state.jumpReady===q.match,p2Correct=playerCount===1?p1Correct:state.jumpReady2===q.match,teamCorrect=p1Correct||p2Correct;q.playerCorrect=[p1Correct,p2Correct];q.teamCorrect=teamCorrect;state.player1Correct+=p1Correct?1:0;if(playerCount===2)state.player2Correct+=p2Correct?1:0;const type=q.match?'jump':'duck',choices=stageObstacleSets[stageNumber][type],assetKey=choices[Math.floor(Math.random()*choices.length)],asset=obstacleAssets[assetKey];state.obstacle={type,x:playerScreenX()+OBSTACLE_SPAWN_AHEAD,assetKey,variant:Math.floor(Math.random()*(asset.frames||1)),token,resolved:false};ui.count.textContent='';setStatus(q.match?tr().match:tr().different);if(playerCount===2){if(state.jumpReady){state.playerV=JUMP_VELOCITY;state.playerY=-1;state.wasAirborne=true;state.characterAnim=null}if(state.jumpReady2){state.playerV2=JUMP_VELOCITY;state.playerY2=-1;state.wasAirborne2=true;state.characterAnim2=null}if(state.jumpReady||state.jumpReady2)playMovementSound(jumpAudio)}else{const teamJump=teamCorrect?q.match:!q.match;if(teamJump){state.playerV=JUMP_VELOCITY;state.playerY=-1;state.wasAirborne=true;state.characterAnim=null;playMovementSound(jumpAudio)}}sendNetwork('resolve',{question:{...q},obstacle:{...state.obstacle},jumpReady:state.jumpReady,jumpReady2:state.jumpReady2});sendNetworkSnapshot(performance.now(),true)}
+  function resolve(token){if(!state.running||token!==state.token)return;const q=state.question,stageNumber=stageIndex();state.phase='reveal';state.phaseT=0;const p1Correct=state.jumpReady===q.match,p2Correct=playerCount===1?p1Correct:state.jumpReady2===q.match,teamCorrect=p1Correct||p2Correct;q.playerCorrect=[p1Correct,p2Correct];q.teamCorrect=teamCorrect;state.player1Correct+=p1Correct?1:0;if(playerCount===2)state.player2Correct+=p2Correct?1:0;const type=q.match?'jump':'duck',choices=stageObstacleSets[stageNumber][type],assetKey=choices[Math.floor(Math.random()*choices.length)],asset=obstacleAssets[assetKey];state.obstacle={type,x:playerScreenX()+OBSTACLE_SPAWN_AHEAD,assetKey,variant:Math.floor(Math.random()*(asset.frames||1)),token,resolved:false};ui.count.textContent='';setStatus(q.match?tr().match:tr().different);if(playerCount===2){if(state.jumpReady){state.playerV=JUMP_VELOCITY;state.playerY=-1;state.wasAirborne=true;state.characterAnim=null}if(state.jumpReady2){state.playerV2=JUMP_VELOCITY;state.playerY2=-1;state.wasAirborne2=true;state.characterAnim2=null}if(state.jumpReady||state.jumpReady2)playMovementSound(jumpAudio)}else{const teamJump=teamCorrect?q.match:!q.match;if(teamJump){state.playerV=JUMP_VELOCITY;state.playerY=-1;state.wasAirborne=true;state.characterAnim=null;playMovementSound(jumpAudio)}}sendNetwork('resolve',{viewportWidth:W,question:{...q},obstacle:{...state.obstacle},jumpReady:state.jumpReady,jumpReady2:state.jumpReady2});sendNetworkSnapshot(performance.now(),true)}
   function judge(token,collided){
     if(!state.running||token!==state.token)return;
     const ok=!collided,previousForm=characterForm();state.answered++;state.reviewHistory.push({kana:state.question.shown,ok});
@@ -1078,6 +1094,7 @@
       else if(now<state.hitEffect.stopEnd)timeScale=0;
       else if(now<state.hitEffect.slowEnd)timeScale=.18;
     }
+    if(networkGuest)interpolateNetworkState(dt);
     if(!networkGuest)updateStageTransition(now);
     let step=(networkGuest||state.tutorialActive||state.starting||state.transitioning)?0:dt*timeScale;state.phaseT+=step;const p=power();let advanceDistance=state.transitionPending===null;
     const currentStage=stageIndex(),nextStage=stages[currentStage+1];
