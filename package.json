@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "workspaces": [
+    "apps/*",
     "packages/*",
     "workers/*",
     "examples/*"
@@ -12,7 +13,13 @@
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "dev:signaling": "npm run dev -w @kami-nihongo/signaling",
-    "dev:smoke": "npm run dev -w @kami-nihongo/multiplayer-smoke"
+    "dev:smoke": "npm run dev -w @kami-nihongo/multiplayer-smoke",
+    "dev:runner": "npm run dev -w @kami-nihongo/amaterasu-runner",
+    "dev:battle": "npm run dev -w @kami-nihongo/grammar-battle",
+    "dev:homerun": "npm run dev -w @kami-nihongo/cursed-home-run",
+    "build:runner": "npm run build -w @kami-nihongo/amaterasu-runner",
+    "build:battle": "npm run build -w @kami-nihongo/grammar-battle",
+    "build:homerun": "npm run build -w @kami-nihongo/cursed-home-run"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261201.1",

@@ -1,5 +1,36 @@
 # Amaterasu Learning Runner
 
+> This repository is now the **Kami × Nihongo Games** npm workspace. The existing
+> runner remains at the repository root and keeps its current GitHub Pages URL.
+
+## Games workspace
+
+| Game | Location | Development | Production build |
+| --- | --- | --- | --- |
+| Amaterasu Runner | `index.html`, `apps/amaterasu-runner/` | `npm run dev:runner` | `npm run build:runner` |
+| Grammar Battle | `apps/grammar-battle/` | `npm run dev:battle` | `npm run build:battle` |
+| Cursed Home Run | `apps/cursed-home-run/` | `npm run dev:homerun` | `npm run build:homerun` |
+
+Install once with `npm install`. Run all automated checks with:
+
+```sh
+npm run typecheck
+npm test
+npm run build:runner
+npm run build:battle
+npm run build:homerun
+```
+
+The new prototypes use `packages/game-core` for deterministic random numbers and
+safe storage, and `packages/quiz-engine` for the shared N5 question model and
+non-repeating seeded question deck. Game-specific battle and flight rules stay
+inside their respective apps. Online modes are not presented as available in the
+new games yet; their engines expose input/state boundaries for future connection
+to `packages/multiplayer`.
+
+Prototype art note: the teacher and bonus characters in Cursed Home Run are
+intentional placeholders. They can be replaced without changing its physics.
+
 ## Play
 
 `index.html` をブラウザで開くと、そのままプレイできます。キャラクターは `asset/charactor/amaterasu/` の3段階のスプライトを使用し、背景と障害物は Canvas で描画したダミーです。ビルドは不要です。

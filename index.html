@@ -1137,7 +1137,7 @@
   document.addEventListener('touchstart',unlockTitleMusic,{passive:true});
   document.addEventListener('keydown',unlockTitleMusic);
   async function shareGame(button,withResult=false){
-    const title=`${scriptMode.toUpperCase()} LEARNING RUNNER`,url='https://yoootooo.github.io/Amaterasu-Learning-Runner/';
+    const title=`${scriptMode.toUpperCase()} LEARNING RUNNER`,url='https://yoootooo.github.io/kami-nihongo-games/';
     const result=withResult?` Score: ${state.score.toLocaleString()} / ${Math.floor(state.distance)}m`:'',text=`${title}${result} #JapaneseLearning #Kana`;
     try{if(navigator.share){await navigator.share({title,text,url});return}await navigator.clipboard.writeText(`${text} ${url}`);const before=button.textContent;button.textContent='COPIED!';later(()=>button.textContent=before,1200)}catch(_){}
   }

@@ -5,9 +5,10 @@ Read this file before modifying the project. For human-facing technical details,
 ## Project facts
 
 - This is a static mobile-first browser game deployed from `main` to GitHub Pages.
-- Production URL: <https://yoootooo.github.io/Amaterasu-Learning-Runner/>
-- The active application is `index.html`. It contains HTML, CSS, and all JavaScript.
-- There is no package manager, build command, framework, or generated source tree.
+- Production URL: <https://yoootooo.github.io/kami-nihongo-games/>
+- The active production runner is `index.html`. It contains HTML, CSS, and all runner JavaScript.
+- The runner itself remains build-free, while the repository uses npm workspaces for shared TypeScript packages, multiplayer, and prototype games under `apps/`.
+- Do not move the root runner or change its production URL while extracting shared code.
 - Canvas renders the world and sprites; HTML renders controls, menus, tutorial, and results.
 - Keep the existing directory spelling `asset/charactor/`.
 

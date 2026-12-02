@@ -6,7 +6,7 @@ Amaterasu Learning Runner is a mobile-first, endless-runner-style Japanese kana 
 
 The project is currently a static single-page application. There is no bundler or package manager: the game markup, styles, state, audio control, rendering, and gameplay logic live in `index.html`.
 
-- Production: <https://yoootooo.github.io/Amaterasu-Learning-Runner/>
+- Production: <https://yoootooo.github.io/kami-nihongo-games/>
 - Deployment: GitHub Pages from `main`
 - Main entry point: `index.html`
 - Rendering: Canvas 2D plus HTML controls and overlays

@@ -1,0 +1,44 @@
+import {SeededRandom} from '@kami-nihongo/game-core';
+export type QuestionCategory='grammar'|'kanji'|'vocabulary'|'kana';
+export type Question={id:string;category:QuestionCategory;level:'N5'|'N4';prompt:string;choices:{id:string;text:string}[];correctChoiceId:string;explanation?:string};
+
+const q=(id:string,category:QuestionCategory,prompt:string,correct:string,wrong:string[],explanation:string):Question=>({id,category,level:'N5',prompt,choices:[correct,...wrong].map((text,i)=>({id:`${id}-${i}`,text})),correctChoiceId:`${id}-0`,explanation});
+export const N5_QUESTIONS:Question[]=[
+ q('g01','grammar','わたし（　）がくせいです。','は',['を','に','で'],'「は」は話題を示します。'),
+ q('g02','grammar','まいあさ 7じ（　）おきます。','に',['を','で','へ'],'時刻には「に」を使います。'),
+ q('g03','grammar','パン（　）たべます。','を',['が','へ','と'],'対象には「を」を使います。'),
+ q('g04','grammar','でんしゃ（　）がっこうへ いきます。','で',['に','を','が'],'交通手段には「で」を使います。'),
+ q('g05','grammar','ともだち（　）えいがを みました。','と',['へ','を','まで'],'一緒にする相手には「と」を使います。'),
+ q('g06','grammar','つくえの うえ（　）ほんが あります。','に',['で','を','へ'],'存在する場所には「に」を使います。'),
+ q('g07','grammar','きょうは きのう（　）あついです。','より',['まで','しか','など'],'比較の基準には「より」を使います。'),
+ q('g08','grammar','ここ（　）しゃしんを とらないでください。','で',['を','が','へ'],'動作の場所には「で」を使います。'),
+ q('g09','grammar','これは だれ（　）かさですか。','の',['に','と','へ'],'所有者には「の」を使います。'),
+ q('g10','grammar','あした とうきょう（　）いきます。','へ',['を','で','が'],'移動の方向には「へ」を使います。'),
+ q('g11','grammar','みず（　）おちゃを ください。','か',['も','だけ','しか'],'選択には「か」を使います。'),
+ q('g12','grammar','わたしは ねこ（　）すきです。','が',['を','へ','で'],'「好き」の対象には「が」を使います。'),
+ q('g13','grammar','この りんごは 3こ（　）500えんです。','で',['に','を','が'],'数量のまとまりには「で」を使います。'),
+ q('g14','grammar','しゅくだいは もう（　）。','しました',['しません','しますか','して'],'完了した動作は過去形です。'),
+ q('g15','grammar','きのうは あめが（　）。','ふりました',['ふります','ふりません','ふる'],'「きのう」なので過去形です。'),
+ q('g16','grammar','ここで たばこを（　）ください。','すわないで',['すって','すう','すった'],'禁止の依頼は「ないでください」です。'),
+ q('g17','grammar','にほんごを（　）ことが できます。','はなす',['はなして','はなした','はなしますか'],'能力表現の前は辞書形です。'),
+ q('g18','grammar','ごはんを（　）から、べんきょうします。','たべて',['たべる','たべた','たべます'],'順序を示す「てから」です。'),
+ q('g19','grammar','まどを（　）も いいですか。','あけて',['あける','あけた','あけない'],'許可は「て形＋もいい」です。'),
+ q('g20','grammar','あした ひま（　）、いっしょに いきませんか。','なら',['でも','しか','まで'],'条件には「なら」が使えます。'),
+ q('k01','kanji','「学校」の よみは？','がっこう',['がくこう','がっこ','がこう'],'学校は「がっこう」です。'),
+ q('k02','kanji','「先生」の よみは？','せんせい',['せんせ','せいせん','せんぜい'],'先生は「せんせい」です。'),
+ q('k03','kanji','「日本」の よみは？','にほん',['にっぽ','ひほん','にほんご'],'日本は「にほん」です。'),
+ q('k04','kanji','「電車」の よみは？','でんしゃ',['てんしゃ','でんじゃ','でしゃ'],'電車は「でんしゃ」です。'),
+ q('k05','kanji','「時間」の よみは？','じかん',['じけん','しかん','じっかん'],'時間は「じかん」です。'),
+ q('k06','kanji','「友達」の よみは？','ともだち',['ゆうたつ','ともたち','ゆうだち'],'友達は「ともだち」です。'),
+ q('k07','kanji','「毎日」の よみは？','まいにち',['まいじつ','まにち','めいにち'],'毎日は「まいにち」です。'),
+ q('k08','kanji','「大丈夫」の よみは？','だいじょうぶ',['だいじょぶ','たいしょうぶ','おおじょうぶ'],'大丈夫は「だいじょうぶ」です。'),
+ q('k09','kanji','「入口」の よみは？','いりぐち',['はいりぐち','いりくち','でぐち'],'入口は「いりぐち」です。'),
+ q('k10','kanji','「今日」の よみは？','きょう',['こんにちだけ','きょ','きのう'],'この文脈では「きょう」です。')
+];
+
+export class QuestionDeck{
+ private queue:Question[]=[]; private previous:string|null=null;
+ constructor(private readonly source:readonly Question[],private readonly random=new SeededRandom(1)){if(!source.length)throw new Error('Question source is empty')}
+ next():Question{if(!this.queue.length){this.queue=this.random.shuffle(this.source);if(this.queue.length>1&&this.queue[0]?.id===this.previous)this.queue.push(this.queue.shift()!)}const value=this.queue.shift()!;this.previous=value.id;return {...value,choices:this.random.shuffle(value.choices)};}
+}
+export const isCorrect=(question:Question,choiceId:string)=>question.correctChoiceId===choiceId;

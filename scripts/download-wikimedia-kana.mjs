@@ -73,7 +73,7 @@ async function commonsInfo(title) {
     action: "query", format: "json", origin: "*", prop: "imageinfo",
     iiprop: "url|extmetadata", titles: title,
   });
-  const response = await fetchWithRetry(`${API}?${params}`, { headers: { "User-Agent": "Amaterasu-Learning-Runner/1.0 (educational game asset downloader)" } }, title);
+  const response = await fetchWithRetry(`${API}?${params}`, { headers: { "User-Agent": "kami-nihongo-games/1.0 (educational game asset downloader)" } }, title);
   if (!response.ok) throw new Error(`Commons API ${response.status}: ${title}`);
   const page = Object.values((await response.json()).query.pages)[0];
   return page.missing === undefined ? page.imageinfo[0] : null;

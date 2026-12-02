@@ -1,0 +1,14 @@
+import type {Question} from '@kami-nihongo/quiz-engine'; import {BATTLE_CONFIG} from './config.js';
+export type PlayerId='p1'|'p2'; export type BattlePhase='MENU'|'COUNTDOWN'|'QUESTION_ACTIVE'|'RESOLVING'|'ANIMATING'|'PAUSED'|'RESULT';
+export type Answer={player:PlayerId;roundId:number;choiceId:string;at:number;correct:boolean};
+export type RoundResult={roundId:number;winner:PlayerId|null;correctChoiceId:string;damage:number;answers:Partial<Record<PlayerId,Answer>>};
+export class BattleEngine{
+ phase:BattlePhase='MENU'; hp:{p1:number;p2:number}={p1:BATTLE_CONFIG.maxHp,p2:BATTLE_CONFIG.maxHp}; streak={p1:0,p2:0}; round=0; question:Question|null=null; answers:Partial<Record<PlayerId,Answer>>={}; questionStarted=0; firstCorrectAt:number|null=null;
+ reset(){this.phase='COUNTDOWN';this.hp={p1:BATTLE_CONFIG.maxHp,p2:BATTLE_CONFIG.maxHp};this.streak={p1:0,p2:0};this.round=0;this.question=null;this.answers={};this.firstCorrectAt=null;}
+ beginQuestion(question:Question,now:number){if(this.phase==='RESULT')return;this.round++;this.question=question;this.answers={};this.firstCorrectAt=null;this.questionStarted=now;this.phase='QUESTION_ACTIVE';}
+ answer(player:PlayerId,roundId:number,choiceId:string,at:number){if(this.phase!=='QUESTION_ACTIVE'||roundId!==this.round||this.answers[player]||!this.question||at<this.questionStarted||at>this.questionStarted+BATTLE_CONFIG.questionMs)return false;const correct=choiceId===this.question.correctChoiceId;this.answers[player]={player,roundId,choiceId,at,correct};if(correct&&this.firstCorrectAt===null)this.firstCorrectAt=at;return true;}
+ shouldResolve(now:number){if(this.phase!=='QUESTION_ACTIVE')return false;if(now>=this.questionStarted+BATTLE_CONFIG.questionMs)return true;if(this.answers.p1&&this.answers.p2)return true;return this.firstCorrectAt!==null&&now>=this.firstCorrectAt+BATTLE_CONFIG.simultaneousMs;}
+ resolve():RoundResult{if(!this.question)throw new Error('No active question');this.phase='ANIMATING';const valid=(['p1','p2'] as const).map(p=>this.answers[p]).filter((a):a is Answer=>Boolean(a?.correct)).sort((a,b)=>a.at-b.at);let winner:PlayerId|null=null;if(valid[0]&&(!valid[1]||valid[1].at-valid[0].at>BATTLE_CONFIG.simultaneousMs))winner=valid[0].player;let damage=0;if(winner){const loser=winner==='p1'?'p2':'p1';this.streak[winner]++;this.streak[loser]=0;damage=this.streak[winner]%3===0?BATTLE_CONFIG.streakDamage:BATTLE_CONFIG.normalDamage;this.hp[loser]=Math.max(0,this.hp[loser]-damage);}else this.streak={p1:0,p2:0};return{roundId:this.round,winner,correctChoiceId:this.question.correctChoiceId,damage,answers:{...this.answers}};}
+ finishAnimation(){if(this.hp.p1<=0||this.hp.p2<=0||this.round>=BATTLE_CONFIG.maxRounds){this.phase='RESULT';return true}this.phase='RESOLVING';return false;}
+ winner():PlayerId|null{return this.hp.p1===this.hp.p2?null:this.hp.p1>this.hp.p2?'p1':'p2'}
+}
