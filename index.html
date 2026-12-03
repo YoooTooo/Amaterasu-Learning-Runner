@@ -476,7 +476,7 @@
   applyPlayerMode(playerCount);
   const ctx = ui.canvas.getContext('2d'); let W=390,H=520,dpr=1,raf=0,timers=[];
   let audioContext=null;
-  const JUMP_VELOCITY=-560,JUMP_GRAVITY=1250,JUMP_CEILING_RATIO=.30,OBSTACLE_SPAWN_AHEAD=105,OBSTACLE_CONTACT_AHEAD=25,AIR_OBSTACLE_HEIGHT=195,GROUND_CLEARANCE_Y=-72,AIR_COLLISION_Y=-45,STAGE_QUESTION_GUARD_DISTANCE=230;
+  const JUMP_VELOCITY=-560,JUMP_GRAVITY=1250,JUMP_CEILING_RATIO=.30,COOP_JUMP_VELOCITY=-610,COOP_JUMP_GRAVITY=1150,COOP_JUMP_CEILING_RATIO=.34,COOP_OBSTACLE_SCALE=1.18,OBSTACLE_SPAWN_AHEAD=105,OBSTACLE_CONTACT_AHEAD=25,AIR_OBSTACLE_HEIGHT=195,GROUND_CLEARANCE_Y=-72,AIR_COLLISION_Y=-45,STAGE_QUESTION_GUARD_DISTANCE=230;
 
   function show(which){[ui.title,ui.game,ui.result].forEach(x=>x.classList.remove('active'));ui[which].classList.add('active')}
   function makeMusic(src,volume){const audio=new Audio();audio.preload='none';audio.loop=true;audio.normalVolume=volume;audio.volume=volume;audio.src=src;return audio}
@@ -608,7 +608,7 @@
   }
   function applyRemoteResolve(payload){
     if(!state.running||!payload)return;state.accepting=false;state.phase='reveal';state.phaseT=0;state.question={...payload.question};state.obstacle=payload.obstacle?{...payload.obstacle,x:Number(payload.obstacle.x)/(Number(payload.viewportWidth)||W)*W}:null;if(state.obstacle)loadObstacleImage(state.obstacle.assetKey);state.jumpReady=Boolean(payload.jumpReady);state.jumpReady2=Boolean(payload.jumpReady2);ui.jump.disabled=true;ui.replay.disabled=true;ui.count.textContent='';setStatus(state.question.match?tr().match:tr().different);
-    if(state.jumpReady){state.playerV=JUMP_VELOCITY;state.playerY=-1;state.wasAirborne=true;state.characterAnim=null}if(state.jumpReady2){state.playerV2=JUMP_VELOCITY;state.playerY2=-1;state.wasAirborne2=true;state.characterAnim2=null}if(localPlayer===2&&state.jumpReady2)playMovementSound(jumpAudio);
+    if(state.jumpReady){state.playerV=COOP_JUMP_VELOCITY;state.playerY=-1;state.wasAirborne=true;state.characterAnim=null}if(state.jumpReady2){state.playerV2=COOP_JUMP_VELOCITY;state.playerY2=-1;state.wasAirborne2=true;state.characterAnim2=null}if(localPlayer===2&&state.jumpReady2)playMovementSound(jumpAudio);
   }
   function applyRemoteJudgment(payload){
     if(!payload)return;applyNetworkSnapshot(payload.state);if(!payload.ok){startHitEffect();setStatus(tr().miss,'bad')}else setStatus(payload.power?tr().power:tr().correct,'good');
@@ -835,7 +835,7 @@
     const tick=()=>{if(!state.running||state.paused||token!==state.token)return;if(n>0){ui.count.textContent=n--;later(tick,1000);return}stopTimerSound();ui.count.textContent='GO!';state.starting=false;ui.pause.disabled=false;state.last=performance.now();later(()=>{if(!state.running||state.paused||token!==state.token)return;ui.count.textContent='';question()},450)};
     tick();
   }
-  function resolve(token){if(!state.running||token!==state.token)return;const q=state.question,stageNumber=stageIndex();state.phase='reveal';state.phaseT=0;const p1Correct=state.jumpReady===q.match,p2Correct=playerCount===1?p1Correct:state.jumpReady2===q.match,teamCorrect=p1Correct||p2Correct;q.playerCorrect=[p1Correct,p2Correct];q.teamCorrect=teamCorrect;state.player1Correct+=p1Correct?1:0;if(playerCount===2)state.player2Correct+=p2Correct?1:0;const type=q.match?'jump':'duck',choices=stageObstacleSets[stageNumber][type],assetKey=choices[Math.floor(Math.random()*choices.length)],asset=obstacleAssets[assetKey];state.obstacle={type,x:playerScreenX()+OBSTACLE_SPAWN_AHEAD,assetKey,variant:Math.floor(Math.random()*(asset.frames||1)),token,resolved:false};ui.count.textContent='';setStatus(q.match?tr().match:tr().different);if(playerCount===2){if(state.jumpReady){state.playerV=JUMP_VELOCITY;state.playerY=-1;state.wasAirborne=true;state.characterAnim=null}if(state.jumpReady2){state.playerV2=JUMP_VELOCITY;state.playerY2=-1;state.wasAirborne2=true;state.characterAnim2=null}if(state.jumpReady||state.jumpReady2)playMovementSound(jumpAudio)}else{const teamJump=teamCorrect?q.match:!q.match;if(teamJump){state.playerV=JUMP_VELOCITY;state.playerY=-1;state.wasAirborne=true;state.characterAnim=null;playMovementSound(jumpAudio)}}sendNetwork('resolve',{viewportWidth:W,question:{...q},obstacle:{...state.obstacle},jumpReady:state.jumpReady,jumpReady2:state.jumpReady2});sendNetworkSnapshot(performance.now(),true)}
+  function resolve(token){if(!state.running||token!==state.token)return;const q=state.question,stageNumber=stageIndex();state.phase='reveal';state.phaseT=0;const p1Correct=state.jumpReady===q.match,p2Correct=playerCount===1?p1Correct:state.jumpReady2===q.match,teamCorrect=p1Correct||p2Correct;q.playerCorrect=[p1Correct,p2Correct];q.teamCorrect=teamCorrect;state.player1Correct+=p1Correct?1:0;if(playerCount===2)state.player2Correct+=p2Correct?1:0;const type=q.match?'jump':'duck',choices=stageObstacleSets[stageNumber][type],assetKey=choices[Math.floor(Math.random()*choices.length)],asset=obstacleAssets[assetKey];state.obstacle={type,x:playerScreenX()+OBSTACLE_SPAWN_AHEAD,assetKey,variant:Math.floor(Math.random()*(asset.frames||1)),token,resolved:false};ui.count.textContent='';setStatus(q.match?tr().match:tr().different);if(playerCount===2){if(state.jumpReady){state.playerV=COOP_JUMP_VELOCITY;state.playerY=-1;state.wasAirborne=true;state.characterAnim=null}if(state.jumpReady2){state.playerV2=COOP_JUMP_VELOCITY;state.playerY2=-1;state.wasAirborne2=true;state.characterAnim2=null}if(state.jumpReady||state.jumpReady2)playMovementSound(jumpAudio)}else{const teamJump=teamCorrect?q.match:!q.match;if(teamJump){state.playerV=JUMP_VELOCITY;state.playerY=-1;state.wasAirborne=true;state.characterAnim=null;playMovementSound(jumpAudio)}}sendNetwork('resolve',{viewportWidth:W,question:{...q},obstacle:{...state.obstacle},jumpReady:state.jumpReady,jumpReady2:state.jumpReady2});sendNetworkSnapshot(performance.now(),true)}
   function judge(token,collided){
     if(!state.running||token!==state.token)return;
     const ok=!collided,previousForm=characterForm();state.answered++;state.reviewHistory.push({kana:state.question.shown,ok});
@@ -1057,13 +1057,16 @@
     const sprite=characterSprites[form],size=Math.max(52,Math.min(126,W*.32,H*.48))*sizeScale,drawY=Math.max(2,ground-size+8+runner.playerY+transitionY);
     if(sprite){try{ctx.drawImage(sprite,frame*256,0,256,256,px-size*.5,drawY,size,size)}catch(_){drawFallbackCharacter(px,py,p)}}else drawFallbackCharacter(px,py,p);
   }
-  function drawWorld(dt){const si=stageIndex(),s=stages[si],p=power(),ground=H*.84,coop=playerCount===2,laneTop=H*.57,laneBottom=H*.84;ctx.save();if(state.shake>0){ctx.translate((Math.random()-.5)*state.shake,(Math.random()-.5)*state.shake);if(dt>0)state.shake*=.88}const hasBackground=drawStageBackground(si);if(!hasBackground){drawSky(s);mountains(s.ground,ground,90,170,state.scroll*.13);mountains(s.accent,ground+12,58,115,state.scroll*.28)}
+  function drawWorld(dt){const si=stageIndex(),s=stages[si],p=power(),ground=H*.84,coop=playerCount===2,laneTop=H*.64,laneBottom=H*.84;ctx.save();if(state.shake>0){ctx.translate((Math.random()-.5)*state.shake,(Math.random()-.5)*state.shake);if(dt>0)state.shake*=.88}const hasBackground=drawStageBackground(si);if(!hasBackground){drawSky(s);mountains(s.ground,ground,90,170,state.scroll*.13);mountains(s.accent,ground+12,58,115,state.scroll*.28)}
     if(si===2){drawWaveStageBridge(ground)}else if(si===7){drawSageCloudPath(ground)}else{ctx.fillStyle=hasBackground?'rgba(24,18,28,.24)':s.ground;ctx.fillRect(0,ground,W,H-ground);ctx.fillStyle=s.accent;ctx.fillRect(0,ground,W,4);for(let x=-(state.scroll%48);x<W;x+=48){ctx.fillStyle='#ffffff14';ctx.fillRect(x,ground+18,30,5)}}
     if(coop){ctx.save();ctx.fillStyle='rgba(23,21,38,.48)';ctx.fillRect(0,laneTop-5,W,18);ctx.fillRect(0,laneBottom-5,W,18);ctx.fillStyle=s.accent;ctx.fillRect(0,laneTop-5,W,3);ctx.fillRect(0,laneBottom-5,W,3);ctx.fillStyle='#fff4cd';ctx.font='900 11px Courier New';ctx.fillText('P1 AMATERASU',10,laneTop-11);ctx.fillText('P2 ZORA',10,laneBottom-11);ctx.restore()}
     if(state.phase==='question'){const gx=W*.52,gg=ctx.createLinearGradient(gx,0,W,0);gg.addColorStop(0,'rgba(255,255,255,0)');gg.addColorStop(.32,'rgba(255,255,255,.78)');gg.addColorStop(1,'rgba(235,245,255,.96)');ctx.fillStyle=gg;ctx.fillRect(gx,80,W-gx,ground-80);for(let i=0;i<5;i++){ctx.fillStyle=`rgba(255,255,255,${.18+i*.05})`;ctx.beginPath();ctx.arc(gx+40+i*42,ground*.48+(i%2)*35,60,0,Math.PI*2);ctx.fill()}}
     if(state.obstacle){
       const obstacle=state.obstacle;obstacle.x-=p.speed*dt;
-      if(coop){drawObstacle(obstacle,laneTop,s,'back',.68);drawObstacle(obstacle,laneBottom,s,'back',.68)}else drawObstacle(obstacle,ground,s,'back');
+      // Co-op runners share one enlarged obstacle instead of seeing a copy on
+      // each lane. Drawing its back/front halves around both runners preserves
+      // the depth effect while letting both pass through the same structure.
+      if(coop)drawObstacle(obstacle,laneBottom,s,'back',COOP_OBSTACLE_SCALE);else drawObstacle(obstacle,ground,s,'back');
       if(!networkGuest&&!obstacle.resolved&&obstacle.x<=playerScreenX()+OBSTACLE_CONTACT_AHEAD){
         obstacle.resolved=true;
         // Ground obstacles hurt unless the character has cleared them. Upper
@@ -1083,7 +1086,7 @@
       drawZoraCharacter(now,px,Math.max(38,laneBottom-31+state.playerY2+transitionY),laneBottom,transitionY,transitionProgress,p,runner2,.72);
     }else if(scriptMode==='katakana')drawZoraCharacter(now,px,Math.max(38,ground-31+state.playerY+transitionY),ground,transitionY,transitionProgress,p);
     else drawAmaterasuCharacter(now,px,Math.max(38,ground-31+state.playerY+transitionY),ground,transitionY,transitionProgress,p);
-    if(state.obstacle){if(coop){drawObstacle(state.obstacle,laneTop,s,'front',.68);drawObstacle(state.obstacle,laneBottom,s,'front',.68)}else drawObstacle(state.obstacle,ground,s,'front')}
+    if(state.obstacle){if(coop)drawObstacle(state.obstacle,laneBottom,s,'front',COOP_OBSTACLE_SCALE);else drawObstacle(state.obstacle,ground,s,'front')}
     state.particles=state.particles.filter(a=>{a.life-=dt;a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=330*dt;if(a.life<=0)return false;ctx.globalAlpha=a.life;ctx.fillStyle=a.color;ctx.fillRect(a.x,a.y,5,5);ctx.globalAlpha=1;return true});ctx.restore()}
   function loop(now){
     if(!state.running||state.paused)return;
@@ -1102,8 +1105,9 @@
       state.distance=nextStage.at-.01;advanceDistance=false;
       beginStageTransition(currentStage+1);if(state.transitioning)step=0;
     }
-    if(advanceDistance)state.distance+=p.speed*step*.34;state.scroll+=p.speed*step;state.playerV+=JUMP_GRAVITY*step;state.playerY+=state.playerV*step;if(playerCount===2){state.playerV2+=JUMP_GRAVITY*step;state.playerY2+=state.playerV2*step}
-    const jumpCeiling=-Math.max(34,H*JUMP_CEILING_RATIO);if(state.playerY<jumpCeiling){state.playerY=jumpCeiling;if(state.playerV<0)state.playerV=0}if(state.playerY>=0){state.playerY=0;state.playerV=0;if(state.wasAirborne){state.wasAirborne=false;playMovementSound(landingAudio);if(state.transitionPending!==null||!state.characterAnim)setCharacterAnimation('land',260)}}
+    const jumpGravity=playerCount===2?COOP_JUMP_GRAVITY:JUMP_GRAVITY;
+    if(advanceDistance)state.distance+=p.speed*step*.34;state.scroll+=p.speed*step;state.playerV+=jumpGravity*step;state.playerY+=state.playerV*step;if(playerCount===2){state.playerV2+=jumpGravity*step;state.playerY2+=state.playerV2*step}
+    const jumpCeiling=-Math.max(34,H*(playerCount===2?COOP_JUMP_CEILING_RATIO:JUMP_CEILING_RATIO));if(state.playerY<jumpCeiling){state.playerY=jumpCeiling;if(state.playerV<0)state.playerV=0}if(state.playerY>=0){state.playerY=0;state.playerV=0;if(state.wasAirborne){state.wasAirborne=false;playMovementSound(landingAudio);if(state.transitionPending!==null||!state.characterAnim)setCharacterAnimation('land',260)}}
     if(playerCount===2){if(state.playerY2<jumpCeiling){state.playerY2=jumpCeiling;if(state.playerV2<0)state.playerV2=0}if(state.playerY2>=0){state.playerY2=0;state.playerV2=0;if(state.wasAirborne2){state.wasAirborne2=false;playMovementSound(landingAudio);if(state.transitionPending!==null||!state.characterAnim2)setCharacterAnimation2('land',260)}}}
     if(state.transitionPending!==null&&!state.wasAirborne&&state.playerY>=0&&!(state.characterAnim?.type==='land'&&now<state.characterAnim.end)&&!(playerCount===2&&(state.wasAirborne2||state.playerY2<0||state.characterAnim2?.type==='land'&&now<state.characterAnim2.end)))beginStageTransition(state.transitionPending);
     drawWorld(step);updateHud();updateHorrorAudio(now,stageIndex());sendNetworkSnapshot(now);raf=requestAnimationFrame(loop);
